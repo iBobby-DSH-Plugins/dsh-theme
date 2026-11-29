@@ -67,6 +67,6 @@ export const themeTokens = {
     light: 'color-mix(in srgb, #7D4CA0 38%, transparent)',
     dark: 'color-mix(in srgb, #F4CFFD 42%, transparent)',
   },
-  '--cyr-glass-tint-start': {light: '#EBBEFD', dark: '#7D4CA0'},
-  '--cyr-glass-tint-end': {light: '#D3C9FD', dark: '#38254A'},
+  '--cyr-glass-fill': {light: '#F1EBFD', dark: '#2F293A'},
+  '--cyr-glass-light': {light: '#FFFFFF', dark: '#E8E0F3'},
 };

@@ -1,4 +1,5 @@
 import React from 'react';
+import {glassSurface} from './glass-surface';
 
 const chat = '[data-conversation-region="chat"]';
 const userBubble = `${chat} [data-message-bubble]`;
@@ -24,45 +25,6 @@ const sidebarFooter = `${footerSlot} :is(button, a[href], [role="button"]):not(:
 const workspaceAction = ':is([data-sidebar-workspace-header], [class*="_sectionHeader"]:has(> [class*="_searchSlot"])) button';
 const sidebarControls = `:is(${sidebarTrigger}, ${sidebarSettings}, ${workspaceAction}):not(:disabled, [aria-disabled="true"])`;
 
-function glassSurface(selector: string, {compact = false, overrideBackground = false} = {}) {
-  const blur = compact ? '8px' : '12px';
-  const shadow = compact ? '0 2px 8px' : '0 8px 24px';
-  // Plugin-provided controls can set their background inline.
-  const priority = overrideBackground ? ' !important' : '';
-  return `
-${selector} {
-  /* Adapted from GANSGX/liquid-glass-css (MIT). See THIRD-PARTY-NOTICES.txt. */
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--cyr-glass-tint-start) 14%, transparent),
-      color-mix(in srgb, var(--cyr-glass-tint-end) 20%, transparent)) padding-box,
-    linear-gradient(180deg, color-mix(in srgb, #FEF3FA calc(24% * var(--cyr-glass-top-highlight, 1)), transparent),
-      color-mix(in srgb, #F9DEFD 4%, transparent) 28%, color-mix(in srgb, #F9DEFD 1%, transparent) 55%,
-      color-mix(in srgb, #F4CFFD calc(13% * var(--cyr-glass-bottom-highlight, 1)), transparent)) border-box${priority};
-  border-color: transparent;
-  -webkit-backdrop-filter: blur(${blur}) saturate(105%);
-  backdrop-filter: blur(${blur}) saturate(105%);
-  box-shadow: ${shadow} color-mix(in srgb, #2F293A 24%, transparent),
-    inset 0 1px 1px color-mix(in srgb, #FEF3FA calc(22% * var(--cyr-glass-top-highlight, 1)), transparent),
-    inset 1px 0 0 color-mix(in srgb, #FEF3FA 7%, transparent),
-    inset 0 -1px 1px color-mix(in srgb, #E3DDFD calc(10% * var(--cyr-glass-bottom-highlight, 1)), transparent);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  ${selector} {
-    background: var(--cyr-bubble-fallback)${priority};
-    border-color: var(--cyr-bubble-edge);
-  }
-}
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  ${selector} {
-    background: var(--cyr-bubble-fallback)${priority};
-    border-color: var(--cyr-bubble-edge);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-`;
-}
-
 /** Shipped Chat's user-content factory owns this public bubble marker (DSH 0.2.2-rc.1).
  * Keep native content, image galleries, gestures and action rows intact.
  */
@@ -70,8 +32,7 @@ export function createUserBubbleStyle(rose: string, ribbon: string) {
   const css = `
 ${thinkingHeader},
 ${compactionToggle} {
-  --cyr-glass-top-highlight: .6;
-  --cyr-glass-bottom-highlight: .64;
+  --cyr-glass-reflection: 7%;
 }
 ${glassSurface(`${userBubble},\n${thinkingHeader},\n${openCompaction}`)}
 ${glassSurface(`${previewBadge},\n${turnUsage}[aria-expanded="true"]`, {compact: true})}
@@ -80,8 +41,9 @@ ${glassSurface(updateButton, {compact: true})}
 ${glassSurface(`${sidebarStart},\n${sidebarEntry}:has(> button[aria-current="page"], :focus-visible),\n${sidebarControls}:is([aria-current="page"], [aria-expanded="true"])`, {compact: true})}
 ${glassSurface(`${sidebarFooter}:is([aria-current="page"], [aria-expanded="true"])`, {compact: true, overrideBackground: true})}
 ${updateButton} {
-  --cyr-glass-tint-start: #9DDBFD;
-  --cyr-glass-tint-end: #4D96AD;
+  --cyr-glass-fill: #4D96AD;
+  --cyr-glass-opacity: 24%;
+  --cyr-glass-light: #C4EBFF;
   --cyr-bubble-fallback: #D3F1FE;
   --cyr-bubble-edge: #34667B;
   color: #2C4E63;
@@ -97,8 +59,7 @@ body[data-ds-dark-theme] ${updateButton} {
   ${glassSurface(`${sidebarStart}:hover,\n${sidebarEntry}:hover,\n${sidebarControls}:hover`, {compact: true})}
   ${glassSurface(`${sidebarFooter}:hover`, {compact: true, overrideBackground: true})}
   ${updateButton}[aria-disabled="false"]:hover {
-    --cyr-glass-tint-start: #E6F7FE;
-    --cyr-glass-tint-end: #9DDBFD;
+    --cyr-glass-fill: #9DDBFD;
   }
   ${glassSurface(`${turnAction}:hover,\n${turnUsage}:hover`, {compact: true})}
   ${glassSurface(`${heroControl}:hover`, {compact: true, overrideBackground: true})}
