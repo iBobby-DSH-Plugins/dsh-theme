@@ -1,0 +1,34 @@
+{
+  "tool": "built-in image_gen",
+  "authorization": "这个丝带还是金属光泽、手绘感过强，要的是二次元卡通化的。",
+  "assets": [
+    {
+      "path": "assets/composer-wrap-anime-v5.png",
+      "reference": "assets/composer-wrap-mist-v4.png",
+      "prompt": "Use case: style-transfer. REDRAW this top-left UI corner ribbon ornament as clean 2D ANIME CARTOON GAME UI artwork. The reference is ONLY a geometry guide, NOT a rendering-style guide. Make a major visual style change: smooth clean anime animation cel shapes, precise simple silhouettes, only 2 or 3 flat tonal areas per ribbon face, one small soft-edged shadow at crossings. Completely remove all painterly rendering, fabric weave, brush marks, grain, streaks, photographic shading, metallic shine, bevels and 3D volume. Like a polished flat-color anime costume accessory drawn digitally with clean lines. Delicate low-contrast purple contour lines only where necessary, no thick black outline. Two intertwined slender flat fabric strips, one dusty mist pink #C9A7B8, one grey lavender #ADA2BE, shaded with muted purple #756781 and a sparse narrow pearl accent #DDD0D7. No white reflective streaks. Subtle translucency only at tips. Preserve reference's exact L-shaped TOP-LEFT corner, arm lengths extending RIGHT and DOWN, curve path, twists, leaf and small circular corner accent, empty center, relative scale and canvas margins; change surface depiction only. Small leaf and circular accent also simplified into anime flat-shaded shapes, no pearl sphere rendering. Keep large central empty area truly transparent. Real transparent alpha background; no haze, halo, glow, cast shadow, particles, backdrop, text, watermark, or new decoration. Deliver one high-resolution transparent PNG, same canvas proportions. Will be used at148x112 CSS pixels on a muted dark purple input card."
+    },
+    {
+      "path": "assets/composer-wrap-br-anime-v5.png",
+      "references": [
+        "assets/composer-wrap-br-mist-v4.png",
+        "assets/composer-wrap-anime-v5.png"
+      ],
+      "prompt": "Use case: style-transfer. REDRAW this bottom-right UI corner ribbon ornament as clean 2D ANIME CARTOON GAME UI artwork. The reference is ONLY a geometry guide, NOT a rendering-style guide. Make a major visual style change: smooth clean anime animation cel shapes, precise simple silhouettes, only 2 or 3 flat tonal areas per ribbon face, one small soft-edged shadow at crossings. Completely remove all painterly rendering, fabric weave, brush marks, grain, streaks, photographic shading, metallic shine, bevels and 3D volume. Like a polished flat-color anime costume accessory drawn digitally with clean lines. Delicate low-contrast purple contour lines only where necessary, no thick black outline. Two intertwined slender flat fabric strips, one dusty mist pink #C9A7B8, one grey lavender #ADA2BE, shaded with muted purple #756781 and a sparse narrow pearl accent #DDD0D7. No white reflective streaks. Subtle translucency only at tips. Preserve reference's exact L-shaped BOTTOM-RIGHT corner, arm lengths extending LEFT and UP, curve path, twists, leaf and curled tail accent, empty center, relative scale and canvas margins; change surface depiction only. Small leaf and curled tail also simplified into anime flat-shaded shapes. Keep large central empty area truly transparent. Real transparent alpha background; no haze, halo, glow, cast shadow, particles, backdrop, text, watermark, or new decoration. Deliver one high-resolution transparent PNG, same canvas proportions. Will be used at148x112 CSS pixels on a muted dark purple input card. This is the separate bottom-right asset, independently redraw ITS OWN reference shape; never mirror or reuse the top-left asset. Image 1 is the bottom-right geometry edit target. Image 2 is ONLY the finished top-left anime style and palette reference; match its clean cel shading, no textile texture."
+    }
+  ],
+  "style": "clean anime cel colors, muted mist pink and grey lavender; no fabric texture, painterly marks or metallic sheen",
+  "verification": {
+    "version": "0.1.15",
+    "checks": [
+      "1445x1089 transparent PNGs",
+      "built source matches dist",
+      "actual DSH image loading",
+      "dark/light mode",
+      "focus and idle",
+      "390px layout",
+      "reduced motion",
+      "zero page errors"
+    ],
+    "preview": "screenshots/glow-dark.png"
+  }
+}

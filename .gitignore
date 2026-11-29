@@ -1,0 +1,16 @@
+# Dependencies and local package archives
+node_modules
+*.tgz
+
+# Local OS metadata
+.DS_Store
+
+# Local drafts, backups, and visual checks
+/output/
+/screenshots/*
+!/screenshots/bubble-check.json
+!/screenshots/glow-dark.png
+!/screenshots/glow-light.png
+!/screenshots/glow-mobile.png
+!/screenshots/mist-focused-dark.png
+!/screenshots/mist-focused-light.png

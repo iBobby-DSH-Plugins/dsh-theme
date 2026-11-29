@@ -1,0 +1,12 @@
+{
+  "tool": "built-in image_gen",
+  "request": "改成这个，重新生成清晰度高一点的再放进去，颜色、走向不要改。",
+  "reference": "/var/folders/93/2s7hmqvj0t13nr6xmnkcbthc0000gn/T/codex-clipboard-771a44af-2cf6-412e-b152-4b6837b4867d.png",
+  "prompt": "Use case: precise-object-edit. Faithfully recreate the attached small UI ornament at much higher resolution with a real transparent alpha background. Preserve EXACTLY the reference composition, orientation, muted pale lavender/pinkish silver palette, and graceful curve directions. It consists of TWO very thin flowing parallel lavender light filaments entering from the LEFT, gently rising then dipping and tapering toward the right; near the right a small hollow FOUR-point diamond sparkle; beyond it at the far RIGHT, two delicate semi-transparent lilac leaves, the larger leaf pointing UPPER RIGHT and the smaller leaf pointing right; just a few very tiny faint light dots, as in reference. Do not flip, rotate, change the curves, recolor to blue, add flowers, thicken ribbon into cloth, add objects, or redesign. Match relative sizes and positions meticulously. Refine edges into crisp smoothly antialiased lines and clean leaf silhouettes; preserve the restrained soft luminous glow and transparent leaf interiors. Remove ONLY the dark reference background, not the delicate ornament. Native high-resolution wide horizontal artwork, full silhouette with small transparent breathing margins, no text, no UI, no enclosing panel. This is fidelity enhancement and transparent extraction, not a new interpretation.",
+  "asset": "assets/sidebar-workspace-leaf-v4.png",
+  "dimensions": [
+    1920,
+    819
+  ],
+  "transparent": true
+}

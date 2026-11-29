@@ -1,0 +1,69 @@
+{
+  "name": "@local/hatch-dsh-theme-cyrene-reverie",
+  "version": "0.1.18",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./assets/*": "./assets/*",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "src",
+    "assets",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "THIRD-PARTY-NOTICES.txt",
+    "theme-plan.json",
+    "approval.json",
+    "generated-assets.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "main": "./lib/index.js",
+  "packageManager": "pnpm@10.28.2",
+  "description": "Cyrene-inspired DSH theme with paired light and dark palettes and transparent artwork.",
+  "license": "UNLICENSED",
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.2.3"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "typescript": "5.9.3",
+    "@types/react": "18.3.31",
+    "@types/node": "22.20.5"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:runtime": "node scripts/build.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check": "pnpm typecheck && pnpm check:dist"
+  }
+}

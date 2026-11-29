@@ -1,0 +1,7 @@
+{
+  "version": "0.1.17",
+  "mode": "dark",
+  "passed": true,
+  "errors": [],
+  "notes": "Native short message plus DOM-only long-text/width layout fixtures; no transcript or model calls."
+}

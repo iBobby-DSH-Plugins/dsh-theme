@@ -1,0 +1,33 @@
+{
+  "items": {
+    "user-bubble-rose": {
+      "path": "assets/user-bubble-rose-v1.png",
+      "tool": "$imagegen:built-in",
+      "prompt": "Use case: stylized-concept. Asset: 64x64 CSS pixel top-left ornament for an anime fantasy chat bubble, high-resolution transparent PNG. Create ONE small complete rose with 2-3 delicate leaves and two tiny nearby petals, compact roughly square corner arrangement. Image 1 and image 2 are STYLE references from the existing UI: match their ethereal translucent lavender planes, clean anime contours, fine softly luminous edges, understated purple shading. Rose petals softly layered and recognizable with clean cartoon shapes, NOT botanical photography or painted realism. Palette muted mist pink #C9A7B8, grey lavender #ADA2BE, dark violet #756781, restrained narrow pearl #DDD0D7 edge accents. Smooth semi-transparent petal fills, low contrast overlap depth. Keep flower silhouette complete and leave only small transparent safety margins, centered, fills about 85% of image. No ribbon in this asset, no bubble, no UI, no text, no frame, no background, no broad baked-in halo, no particles, no metallic shine, no chrome, no brush strokes, no realistic textures. Real transparent alpha background.",
+      "source": "/Users/ibobby/.codex/generated_images/01a1e151-ae2e-72e1-9bc7-57f4278da141/exec-d9327eeb-4c54-4265-bcf7-561ce77f9869.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "alpha": true
+    },
+    "user-bubble-ribbon": {
+      "path": "assets/user-bubble-ribbon-v1.png",
+      "tool": "$imagegen:built-in",
+      "prompt": "Use case: stylized-concept. Asset: ONE independent bottom-right chat bubble ornament, high-resolution wide transparent PNG, intended CSS region 190x65 (approximately 3:1). Image1 and Image2 are existing SIDEBAR STYLE references, match their clean ethereal anime fantasy UI look. Create two fine flowing interwoven streamers crossing gently in a long shallow wave from left to right along the bottom, then curling slightly upward at the far RIGHT end into one small elegant translucent faceted crystal and two small tapered ribbon tips. Keep the left tail fine and tapering. Crystal and upward turn concentrated at right, not center. Ribbon should occupy a wide strip, minimal empty margins, roughly 3:1 silhouette. Muted mistpink #C9A7B8 and grey lavender #ADA2BE with only a whisper of grey-blue on one ribbon, softly luminous narrow pearl #DDD0D7 contours and low contrast purple layers. Thin translucent smooth cartoon ribbon planes, no weave or painterly texture, no heavy volume, no metal or silver bands, no strong plastic reflection, no neon. Do not make it an opaque flat sticker; translucency and subtle overlap provide depth. No rose, no lotus, no bubble or border or text, no UI, no stars/particles, no large baked-in glow. Real transparent alpha background. Complete unclipped ends and small transparent safety margin. This is a unique art asset, NOT a mirrored or rotated copy of the sidebar artwork.",
+      "source": "/Users/ibobby/.codex/generated_images/01a1e151-ae2e-72e1-9bc7-57f4278da141/exec-ac18509d-0b6a-489f-8c24-5c855d6bd1e3.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "alpha": true
+    }
+  },
+  "styleReferences": [
+    "assets/sidebar-workspace-leaf-v4.png",
+    "assets/sidebar-footer-glow-v3.png"
+  ],
+  "userApproval": "不需要预览流程了，直接做进去",
+  "scopeUpdate": "从现在开始只关注深色模式，不关注2浅色模式",
+  "version": "0.1.17"
+}

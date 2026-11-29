@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen",
+  "request": "看一下整个画面，把输入框的2个丝带也改成不要那么强高光的",
+  "prompt": "Use case precise-object-edit. Edit ONLY the material and lighting of the attached corner ribbon ornament. Preserve the EXACT original image canvas, silhouette, object placement, corner bend, twists, ends, relative proportions, and pink/lilac/ice-blue palette. It must register at the same coordinates when swapped into an existing UI with no layout changes. Replace shiny pearlescent satin and hard white specular reflection bands with delicate semi-transparent lavender-pink and icy periwinkle chiffon membranes. Very low-gloss soft diffuse color, thin faint luminous edge accents, see-through lightweight material matching quiet translucent fantasy sidebar decorations. Substantially reduce white highlights and contrast; keep readable gentle color instead of making it merely dark. Small corner leaf is translucent soft lilac without crystal facets or strong reflection; any pearl is a muted small bead without a white hotspot. No added motifs, no flowers, no stars, no UI or text. Real transparent alpha background, preserve empty interior space. No bright bloom, metallic sheen, plastic gloss, opaque white bands. High-resolution clean cutout, same orientation and layout as input.",
+  "assets": [
+    "assets/composer-wrap-soft-v2.png",
+    "assets/composer-wrap-br-soft-v2.png"
+  ],
+  "references": [
+    "assets/composer-wrap.05d11c0179f3.png",
+    "assets/composer-wrap-br.a339fd618c56.png"
+  ],
+  "layout": "existing independent top-left and bottom-right positions preserved"
+}

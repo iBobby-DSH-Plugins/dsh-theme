@@ -1,0 +1,1 @@
+{"version":3,"sources":["../src/index.ts"],"sourcesContent":["export function apply(): void {}\n"],"mappings":";AAAO,SAAS,QAAc;AAAC;","names":[]}
