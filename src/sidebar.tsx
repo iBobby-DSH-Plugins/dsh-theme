@@ -1,32 +1,58 @@
 import React from 'react';
 
-// Header has no additive Slot in DSH 0.2.2-rc.1. These owner classes and
-// search-expanded behavior are verified against that runtime's WorkspaceBrowser.
+// rc.1 predates the header marker. Both builds have the label and search slot.
+const workspaceHeader = ':is([data-sidebar-workspace-header], [class*="_sectionHeader"]):has(> [class*="_sectionLabel"]):has(> [class*="_searchSlot"]):not(:has(> [class*="_searchSlot"] button[aria-expanded="true"]))';
+
 const css = `
 .cyr-sidebar-art{position:relative;z-index:1;width:100%;height:0;pointer-events:none}
 .cyr-sidebar-art svg{display:block;pointer-events:none;user-select:none}
 .cyr-sidebar-footer{position:absolute;right:4px;top:-10px;width:min(155px,58%);height:48px;opacity:.72}
-.cyr-sidebar-header{display:none}
-@supports(anchor-name:--cyr-workspace-label){
- .bhn1Oq_root:not(.bhn1Oq_rail) .bhn1Oq_sectionLabel{anchor-name:--cyr-workspace-label}
- .bhn1Oq_root:not(.bhn1Oq_rail) .bhn1Oq_searchSlot{anchor-name:--cyr-workspace-search}
- .cyr-sidebar-header{display:block;position:fixed;position-anchor:--cyr-workspace-label;left:calc(anchor(right) + 2px);right:calc(anchor(--cyr-workspace-search left) + 2px);top:anchor(center);transform:translateY(-50%);max-width:140px;height:24px;opacity:.68;position-visibility:anchors-visible}
- .cyr-sidebar-header svg{width:100%;height:100%}
- body:has(.bhn1Oq_searchExpanded) .cyr-sidebar-header{display:none}
+body[data-ds-dark-theme] [class$="_sidebarCol"] {
+  --cyr-sidebar-session-selected: color-mix(in srgb, var(--dsw-specific-sidebar-fill) 91%, #E3DDFD);
+}
+body[data-ds-dark-theme] [class$="_sidebarCol"] [data-row-key^="session:"][aria-selected="true"] {
+  background-color: var(--cyr-sidebar-session-selected);
+}
+@media (hover: hover) {
+  body[data-ds-dark-theme] [class$="_sidebarCol"] :is([data-row-key^="workspace:"], [data-row-key^="session:"][aria-selected="false"]):hover {
+    background-color: hsl(from var(--cyr-sidebar-session-selected) h calc(s + 3) calc(l - 2.5));
+  }
+}
+/* rc.1 hardcodes the macOS wash. Use the same tokens rc.3 reads natively. */
+@media not (prefers-reduced-transparency: reduce) {
+ html[data-platform="darwin"] body[data-ds-dark-theme] [class$="_frame"]:not([data-sidebar-drawer]) > [class$="_sidebarCol"] {
+  background: linear-gradient(to bottom,
+    var(--dsw-specific-sidebar-wash-top),
+    var(--dsw-specific-sidebar-wash-top-clear) 35%,
+    var(--dsw-specific-sidebar-wash-bottom-clear) 68%,
+    var(--dsw-specific-sidebar-wash-bottom)),
+    var(--dsw-specific-sidebar-tint);
+ }
 }
 `;
 
 export function createSidebarArt(headerUrl:string,footerUrl:string){
+  const headerCss = `
+${workspaceHeader} > [class*="_sectionLabel"] { order: -2; }
+${workspaceHeader} > [class*="_searchSlot"] { flex: 0 0 28px; }
+${workspaceHeader}::after {
+  content: "";
+  order: -1;
+  flex: 0 1 90px;
+  min-width: 0;
+  aspect-ratio: 1630 / 435;
+  max-height: 24px;
+  /* Preserve the crop of the original workspace leaf SVG viewBox. */
+  background: url(${JSON.stringify(headerUrl)}) 48.28% 45.57% / 117.79% auto no-repeat;
+  opacity: .68;
+  pointer-events: none;
+}
+`;
   return function SidebarArt({wide=true}:{wide?:boolean}){
-    if(!wide)return null;
-    return <div className="cyr-sidebar-art" aria-hidden="true">
-      <style>{css}</style>
-      <div className="cyr-sidebar-header"><svg viewBox="140 175 1630 435" preserveAspectRatio="xMidYMid meet">
-        <image href={headerUrl} width="1920" height="819"/>
-      </svg></div>
+    return <><style>{css + headerCss}</style>{wide && <div className="cyr-sidebar-art" aria-hidden="true">
       <svg className="cyr-sidebar-footer" viewBox="55 210 1560 490" preserveAspectRatio="xMidYMid meet">
         <image href={footerUrl} width="1808" height="870"/>
       </svg>
-    </div>;
+    </div>}</>;
   };
 }

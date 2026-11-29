@@ -18,7 +18,7 @@ const toolParticleSpacing = 86;
 const workRevealWindow = 450;
 const shimmerInterval = 400;
 const shimmerParticleCeiling = 16;
-const colors = ['#e6b9f9', '#f4a5d5', '#f5bfdb'];
+const colors = ['#EBBEFD', '#FDA9D8', '#FEBAE0'];
 
 const css = `
 [data-cyr-work-layer] {
