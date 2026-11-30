@@ -1,4 +1,5 @@
 import React from 'react';
+import {SidebarRefraction} from './sidebar-refraction';
 
 // rc.1 predates the header marker. Both builds have the label and search slot.
 const workspaceHeader = ':is([data-sidebar-workspace-header], [class*="_sectionHeader"]):has(> [class*="_sectionLabel"]):has(> [class*="_searchSlot"]):not(:has(> [class*="_searchSlot"] button[aria-expanded="true"]))';
@@ -61,7 +62,7 @@ ${workspaceHeader}::after {
 }
 `;
   return function SidebarArt({wide=true}:{wide?:boolean}){
-    return <><style>{css + backgroundCss + headerCss}</style>{wide && <div className="cyr-sidebar-art" aria-hidden="true">
+    return <><style>{css + backgroundCss + headerCss}</style>{wide && <SidebarRefraction/>}{wide && <div className="cyr-sidebar-art" aria-hidden="true">
       <svg className="cyr-sidebar-footer" viewBox="55 210 1560 490" preserveAspectRatio="xMidYMid meet">
         <image href={footerUrl} width="1808" height="870"/>
       </svg>

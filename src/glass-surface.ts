@@ -14,8 +14,8 @@ ${selector} {
       color-mix(in srgb, var(--cyr-glass-light) 6%, transparent), transparent),
     color-mix(in srgb, var(--cyr-glass-fill) var(--cyr-glass-opacity, ${opacity}), transparent)${priority};
   border-color: transparent;
-  -webkit-backdrop-filter: blur(${blur});
-  backdrop-filter: blur(${blur});
+  -webkit-backdrop-filter: var(--cyr-glass-filter, blur(${blur}));
+  backdrop-filter: var(--cyr-glass-filter, blur(${blur}));
   box-shadow: ${shadow} rgb(24 20 32 / 15%),
     inset 0 0 0 1px color-mix(in srgb, var(--cyr-glass-light) 14%, transparent);
 }

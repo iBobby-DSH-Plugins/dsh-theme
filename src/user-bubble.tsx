@@ -1,5 +1,6 @@
 import React from 'react';
 import {glassSurface} from './glass-surface';
+import {sidebarStart, sidebarEntry, sidebarControls, sidebarFooter, updateButton} from './sidebar-glass-selectors';
 
 const chat = '[data-conversation-region="chat"]';
 const userBubble = `${chat} [data-message-bubble]`;
@@ -14,17 +15,6 @@ const previewBadge = `${chat} [class$="_titleGroup"] > [class$="_previewBadge"]`
 const heroRow = `${chat} [class$="_heroWorkspaceRow"]`;
 const heroMenu = 'button[aria-haspopup="menu"]:not(:disabled)';
 const heroControl = `${heroRow} :is(${heroMenu}, button:is([data-forge-current-branch], [data-forge-base-branch]), [data-forge-worktree] label:not([data-disabled]))`;
-const updateButton = '[class$="_settingsArea"] [class*="_triggerRow"] > button[class$="_indicator"][aria-disabled]';
-const sidebarStart = 'button[class$="_newSession"][aria-label]:has([class*="_newSessionLabel"])';
-const sidebarNav = 'nav[class$="_panelList"]';
-const sidebarEntry = `${sidebarNav} > [class*="_panelEntry"]`;
-const sidebarTrigger = `${sidebarNav} :is(button[class*="_panelRow"], button[class*="_panelActive"]):not(${sidebarEntry} *)`;
-const sidebarSettings = '[data-slot="sidebar.settings"] button[class*="_trigger"]:not(:disabled, [aria-disabled="true"])';
-const footerSlot = '[data-slot="sidebar.footer.action"]';
-const sidebarFooter = `${footerSlot} :is(button, a[href], [role="button"]):not(:disabled, [aria-disabled="true"], ${footerSlot} :is([role="menu"], [role="dialog"]) *)`;
-const workspaceAction = ':is([data-sidebar-workspace-header], [class*="_sectionHeader"]:has(> [class*="_searchSlot"])) button';
-const sidebarControls = `:is(${sidebarTrigger}, ${sidebarSettings}, ${workspaceAction}):not(:disabled, [aria-disabled="true"])`;
-
 /** Shipped Chat's user-content factory owns this public bubble marker (DSH 0.2.2-rc.1).
  * Keep native content, image galleries, gestures and action rows intact.
  */
