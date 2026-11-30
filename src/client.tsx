@@ -21,7 +21,14 @@ export const inject=['slots','theme'];
 export function apply(ctx:ThemeContext){
 const UserBubbleStyle=createUserBubbleStyle(require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/user-bubble-rose-smooth-v2.png'),require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/user-bubble-ribbon-smooth-v2.png'));
 ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:'cyrene-user-bubbles',order:5},UserBubbleStyle));
-const SidebarArt=createSidebarArt(require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/sidebar-workspace-leaf-v4.png'),require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/sidebar-footer-glow-v3.png'));
+const SidebarArt=createSidebarArt(
+  require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/sidebar-workspace-leaf-v4.png'),
+  require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/sidebar-footer-glow-v3.png'),
+  {
+    day: require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/cyrene-day-1254x3762.png'),
+    night: require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/cyrene-night-1254x3762.png'),
+  },
+);
 ctx.slots.inject('sidebar.footer.action',()=>ctx.slots.register({name:'sidebar.footer.action',id:'cyrene-sidebar-art',order:90},SidebarArt));
 const {Background,ThemeSettings}=createBackgroundComponents(require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/conversation-background.v1.png'));
 ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:'cyrene-background',order:0},Background));

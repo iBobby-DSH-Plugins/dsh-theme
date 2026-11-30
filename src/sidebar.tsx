@@ -18,20 +18,32 @@ body[data-ds-dark-theme] [class$="_sidebarCol"] [data-row-key^="session:"][aria-
     background-color: hsl(from var(--cyr-sidebar-session-selected) h calc(s + 3) calc(l - 2.5));
   }
 }
-/* rc.1 hardcodes the macOS wash. Use the same tokens rc.3 reads natively. */
-@media not (prefers-reduced-transparency: reduce) {
- html[data-platform="darwin"] body[data-ds-dark-theme] [class$="_frame"]:not([data-sidebar-drawer]) > [class$="_sidebarCol"] {
-  background: linear-gradient(to bottom,
-    var(--dsw-specific-sidebar-wash-top),
-    var(--dsw-specific-sidebar-wash-top-clear) 35%,
-    var(--dsw-specific-sidebar-wash-bottom-clear) 68%,
-    var(--dsw-specific-sidebar-wash-bottom)),
-    var(--dsw-specific-sidebar-tint);
- }
+`;
+
+export function createSidebarArt(headerUrl: string, footerUrl: string, backgrounds: {day: string; night: string}) {
+  const backgroundCss = `
+[class$="_frame"] > [class$="_sidebarCol"] {
+  --cyr-sidebar-picture: url(${JSON.stringify(backgrounds.day)});
+  --cyr-sidebar-scrim: color-mix(in srgb, var(--dsw-specific-sidebar-fill) 68%, transparent);
+  /* Replace the host's macOS vibrancy wash as well as the Web fill. */
+  background:
+    linear-gradient(var(--cyr-sidebar-scrim), var(--cyr-sidebar-scrim)),
+    var(--cyr-sidebar-picture) center / cover no-repeat var(--dsw-specific-sidebar-fill) !important;
+}
+/* SidebarRoot paints an opaque fill in Web and already clears it on macOS. */
+[class$="_sidebarCol"] > [data-slot="sidebar"] > :is([class$="_root"], [class*="_root "]) {
+  background: transparent;
+}
+/* A solid-color scroll fade would leave a visible strip over the artwork. */
+[class$="_sidebarCol"] > [data-slot="sidebar"] [class$="_scrollFade"] {
+  display: none;
+}
+body[data-ds-dark-theme] [class$="_frame"] > [class$="_sidebarCol"] {
+  --cyr-sidebar-picture: url(${JSON.stringify(backgrounds.night)});
+  --cyr-sidebar-scrim: color-mix(in srgb, var(--dsw-specific-sidebar-fill) 66%, transparent);
 }
 `;
 
-export function createSidebarArt(headerUrl:string,footerUrl:string){
   const headerCss = `
 ${workspaceHeader} > [class*="_sectionLabel"] { order: -2; }
 ${workspaceHeader} > [class*="_searchSlot"] { flex: 0 0 28px; }
@@ -49,7 +61,7 @@ ${workspaceHeader}::after {
 }
 `;
   return function SidebarArt({wide=true}:{wide?:boolean}){
-    return <><style>{css + headerCss}</style>{wide && <div className="cyr-sidebar-art" aria-hidden="true">
+    return <><style>{css + backgroundCss + headerCss}</style>{wide && <div className="cyr-sidebar-art" aria-hidden="true">
       <svg className="cyr-sidebar-footer" viewBox="55 210 1560 490" preserveAspectRatio="xMidYMid meet">
         <image href={footerUrl} width="1808" height="870"/>
       </svg>
