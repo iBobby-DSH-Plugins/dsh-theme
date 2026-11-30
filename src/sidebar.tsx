@@ -1,5 +1,7 @@
 import React from 'react';
 import {SidebarRefraction} from './sidebar-refraction';
+import {sidebarListRow} from './sidebar-glass-selectors';
+import {glassSurface} from './glass-surface';
 
 // rc.1 predates the header marker. Both builds have the label and search slot.
 const workspaceHeader = ':is([data-sidebar-workspace-header], [class*="_sectionHeader"]):has(> [class*="_sectionLabel"]):has(> [class*="_searchSlot"]):not(:has(> [class*="_searchSlot"] button[aria-expanded="true"]))';
@@ -15,8 +17,11 @@ body[data-ds-dark-theme] [class$="_sidebarCol"] [data-row-key^="session:"][aria-
   background-color: var(--cyr-sidebar-session-selected);
 }
 @media (hover: hover) {
-  body[data-ds-dark-theme] [class$="_sidebarCol"] :is([data-row-key^="workspace:"], [data-row-key^="session:"][aria-selected="false"]):hover {
+  body[data-ds-dark-theme] [class$="_sidebarCol"] ${sidebarListRow}:hover {
     background-color: hsl(from var(--cyr-sidebar-session-selected) h calc(s + 3) calc(l - 2.5));
+  }
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+    ${glassSurface(`body [data-slot="sidebar"] ${sidebarListRow}[data-cyrene-sidebar-lens]:hover`, {compact: true})}
   }
 }
 `;

@@ -1,8 +1,8 @@
 import React, {useEffect, useId, useRef, useState} from 'react';
 
-import {sidebarStart, sidebarEntry, sidebarControls, sidebarFooter, updateButton} from './sidebar-glass-selectors';
+import {sidebarStart, sidebarEntry, sidebarControls, sidebarFooter, sidebarListRow, updateButton} from './sidebar-glass-selectors';
 
-const targets = [sidebarStart, sidebarEntry, sidebarControls, sidebarFooter, updateButton].join(', ');
+const targets = [sidebarStart, sidebarEntry, sidebarControls, sidebarFooter, sidebarListRow, updateButton].join(', ');
 const lensAttribute = 'data-cyrene-sidebar-lens';
 
 type Lens = {id: string; map: string; width: number; height: number};
@@ -47,10 +47,12 @@ export function SidebarRefraction() {
   useEffect(() => {
     const desktop = (window as Window & {dshDesktopBoot?: unknown}).dshDesktopBoot;
     if (!desktop || !CSS.supports('backdrop-filter', 'url(#cyrene-lens)')) return;
-    const sidebar = marker.current?.closest('[data-slot="sidebar"]');
-    if (!sidebar) return;
+    const root = marker.current?.closest('[data-slot="sidebar"]');
+    if (!(root instanceof HTMLElement)) return;
+    const sidebar = root;
 
     const observed = new Set<Element>();
+    let hoveredRow: Element | null = null;
     let active = new Map<string, Lens>();
     const resize = new ResizeObserver(updateLenses);
 
@@ -82,8 +84,8 @@ export function SidebarRefraction() {
     }
 
     function syncButtons() {
-      if (!sidebar) return;
       const buttons = new Set(Array.from(sidebar.querySelectorAll(targets)));
+      if (hoveredRow?.matches(sidebarListRow) && sidebar.contains(hoveredRow)) buttons.add(hoveredRow);
       for (const button of observed) {
         if (buttons.has(button)) continue;
         resize.unobserve(button);
@@ -98,13 +100,27 @@ export function SidebarRefraction() {
       updateLenses();
     }
 
+    // Keep displacement maps off idle rows in long or virtualized lists.
+    function trackRow(target: EventTarget | null) {
+      const next = target instanceof Element ? target.closest(sidebarListRow) : null;
+      if (next === hoveredRow) return;
+      hoveredRow = next;
+      syncButtons();
+    }
+    const onPointerOver = (event: PointerEvent) => trackRow(event.target);
+    const onPointerOut = (event: PointerEvent) => trackRow(event.relatedTarget);
+    sidebar.addEventListener('pointerover', onPointerOver);
+    sidebar.addEventListener('pointerout', onPointerOut);
+
     const mutations = new MutationObserver(records => {
       if (records.some(record => !marker.current?.contains(record.target))) syncButtons();
     });
     mutations.observe(sidebar, {childList: true, subtree: true, attributes: true,
-      attributeFilter: ['class', 'disabled', 'aria-disabled', 'href', 'role']});
+      attributeFilter: ['class', 'disabled', 'aria-disabled', 'aria-selected', 'data-row-key', 'href', 'role']});
     syncButtons();
     return () => {
+      sidebar.removeEventListener('pointerover', onPointerOver);
+      sidebar.removeEventListener('pointerout', onPointerOut);
       mutations.disconnect();
       resize.disconnect();
       observed.forEach(button => button.removeAttribute(lensAttribute));
