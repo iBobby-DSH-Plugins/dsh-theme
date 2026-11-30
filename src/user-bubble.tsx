@@ -1,4 +1,5 @@
 import React from 'react';
+import {BubbleRefraction} from './bubble-refraction';
 import {glassSurface} from './glass-surface';
 import {sidebarStart, sidebarEntry, sidebarControls, sidebarFooter, updateButton} from './sidebar-glass-selectors';
 
@@ -123,6 +124,6 @@ ${userBubble} {
 }
 `;
   return function UserBubbleStyle() {
-    return React.createElement('style', {'data-cyrene-user-bubbles': ''}, css);
+    return <><style data-cyrene-user-bubbles="">{css}</style><BubbleRefraction selector={userBubble}/></>;
   };
 }
