@@ -81,7 +81,6 @@ ${userBubble} {
   pointer-events: none;
   user-select: none;
   background-repeat: no-repeat;
-  opacity: .78;
 }
 [data-conversation-region="chat"] [data-message-bubble]::before {
   width: 64px;
@@ -91,7 +90,7 @@ ${userBubble} {
   background-image: url(${JSON.stringify(rose)});
   background-position: center;
   background-size: contain;
-  filter: brightness(.80) saturate(.86);
+  filter: brightness(.85);
 }
 [data-conversation-region="chat"] [data-message-bubble]::after {
   /* Threshold on this bubble's own width. No text-length heuristic or DOM observer.
@@ -108,7 +107,7 @@ ${userBubble} {
   background-image: url(${JSON.stringify(ribbon)});
   background-size: 190px auto;
   background-position: right bottom;
-  filter: brightness(.80) saturate(.86);
+  filter: brightness(.85);
 }
 @media (max-width: 600px) {
   [data-conversation-region="chat"] [data-message-bubble] {

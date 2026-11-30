@@ -8,7 +8,7 @@ import {themeTokens} from './theme-tokens';
 import type { ComponentType } from 'react';
 import type { ThemeContext } from './contracts';
 declare const require: { asset(path: string): string };
-const urls: Record<string,string> = {"crystal-flower": "plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/crystal-flower.d5fd89baf84c.png", "composer-wrap": "plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/composer-wrap-smooth-v8.png", "composer-wrap-br": "plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/composer-wrap-br-smooth-v8.png"};
+const urls: Record<string,string> = {"crystal-flower": "plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/crystal-flower.d5fd89baf84c.png", "composer-wrap": "plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/composer-wrap-soft-folds-v9.png", "composer-wrap-br": "plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/composer-wrap-br-soft-folds-v9.png"};
 for (const id of Object.keys(urls)) urls[id] = require.asset(urls[id]);
 const h=React.createElement;
 const slots = [
@@ -16,10 +16,10 @@ const slots = [
   {name: 'conversation.input.overlay', order: 90},
   {name: 'conversation.input.right', order: 95},
 ];
-const css=".cyr{box-sizing:border-box;max-width:100%;pointer-events:none}.cyr-hero{display:none;pointer-events:none;width:52px;height:32px}.cyr-hero svg{display:block;pointer-events:none}@supports(anchor-name:--cyrene-hero-title){span:has(>[data-slot=\"conversation.hero.brand.mark\"])+span{anchor-name:--cyrene-hero-title}.cyr-hero{display:block;position:absolute;position-anchor:--cyrene-hero-title;left:anchor(right);top:anchor(center);margin-left:8px;transform:translateY(-50%);position-visibility:anchors-visible}}.cyr-wrap-tl{position:absolute;left:0;right:0;top:0;height:0;z-index:1;pointer-events:none}.cyr-wrap-tl img{position:absolute;display:block;left:-22px;top:-18px;width:148px;height:112px;object-fit:contain;opacity:.72;filter:brightness(.84) saturate(.86);pointer-events:none;user-select:none}.cyr-wrap-br{position:absolute;display:block;right:-14px;bottom:-24px;width:148px;height:112px;object-fit:contain;opacity:.72;filter:brightness(.84) saturate(.86);z-index:1;pointer-events:none;user-select:none}@media(max-width:600px){.cyr-wrap-tl img{left:-14px;top:-12px;width:96px;height:73px}.cyr-wrap-br{right:-9px;bottom:-16px;width:96px;height:73px}}";
+const css=".cyr{box-sizing:border-box;max-width:100%;pointer-events:none}.cyr-hero{display:none;pointer-events:none;width:52px;height:32px}.cyr-hero svg{display:block;pointer-events:none}@supports(anchor-name:--cyrene-hero-title){span:has(>[data-slot=\"conversation.hero.brand.mark\"])+span{anchor-name:--cyrene-hero-title}.cyr-hero{display:block;position:absolute;position-anchor:--cyrene-hero-title;left:anchor(right);top:anchor(center);margin-left:8px;transform:translateY(-50%);position-visibility:anchors-visible}}.cyr-wrap-tl{position:absolute;left:0;right:0;top:0;height:0;z-index:1;pointer-events:none}.cyr-wrap-tl img{position:absolute;display:block;left:-22px;top:-18px;width:148px;height:112px;object-fit:contain;filter:brightness(.85);pointer-events:none;user-select:none}.cyr-wrap-br{position:absolute;display:block;right:-14px;bottom:-24px;width:148px;height:112px;object-fit:contain;filter:brightness(.85);z-index:1;pointer-events:none;user-select:none}@media(max-width:600px){.cyr-wrap-tl img{left:-14px;top:-12px;width:96px;height:73px}.cyr-wrap-br{right:-9px;bottom:-16px;width:96px;height:73px}}";
 export const inject=['slots','theme'];
 export function apply(ctx:ThemeContext){
-const UserBubbleStyle=createUserBubbleStyle(require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/user-bubble-rose-smooth-v2.png'),require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/user-bubble-ribbon-smooth-v2.png'));
+const UserBubbleStyle=createUserBubbleStyle(require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/user-bubble-rose-ribbon-v3.png'),require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/user-bubble-ribbon-soft-highlights-v6.png'));
 ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:'cyrene-user-bubbles',order:5},UserBubbleStyle));
 const SidebarArt=createSidebarArt(
   require.asset('plugins/@local/hatch-dsh-theme-cyrene-reverie/assets/sidebar-workspace-leaf-v4.png'),
