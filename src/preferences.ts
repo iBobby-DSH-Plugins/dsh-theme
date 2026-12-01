@@ -2,6 +2,6 @@ export interface Preferences {enabled:boolean;contrast:number;brightness:number;
 export const defaults:Preferences={enabled:true,contrast:100,brightness:100,blur:0};
 export function normalize(input:unknown):Preferences{
  const value=(typeof input==='object'&&input!==null?input:{}) as Record<string,unknown>;
- const number=(key:keyof Preferences,max:number)=>typeof value[key]==='number'&&Number.isFinite(value[key])?Math.max(0,Math.min(max,value[key] as number)):defaults[key] as number;
+ const number=(key:'contrast'|'brightness'|'blur',max:number)=>typeof value[key]==='number'&&Number.isFinite(value[key])?Math.max(0,Math.min(max,value[key] as number)):defaults[key];
  return {enabled:typeof value.enabled==='boolean'?value.enabled:defaults.enabled,contrast:number('contrast',200),brightness:number('brightness',200),blur:number('blur',40)};
 }

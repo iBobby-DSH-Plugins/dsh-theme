@@ -1,8 +1,4 @@
 import React from 'react';
-import {SidebarRefraction} from './sidebar-refraction';
-import {sidebarListRow} from './sidebar-glass-selectors';
-import {glassSurface} from './glass-surface';
-
 // rc.1 predates the header marker. Both builds have the label and search slot.
 const workspaceHeader = ':is([data-sidebar-workspace-header], [class*="_sectionHeader"]):has(> [class*="_sectionLabel"]):has(> [class*="_searchSlot"]):not(:has(> [class*="_searchSlot"] button[aria-expanded="true"]))';
 
@@ -17,11 +13,8 @@ body[data-ds-dark-theme] [class$="_sidebarCol"] [data-row-key^="session:"][aria-
   background-color: var(--cyr-sidebar-session-selected);
 }
 @media (hover: hover) {
-  body[data-ds-dark-theme] [class$="_sidebarCol"] ${sidebarListRow}:hover {
+  body[data-ds-dark-theme] [class$="_sidebarCol"] :is([data-row-key^="workspace:"], [data-row-key^="session:"][aria-selected="false"]):hover {
     background-color: hsl(from var(--cyr-sidebar-session-selected) h calc(s + 3) calc(l - 2.5));
-  }
-  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
-    ${glassSurface(`body [data-slot="sidebar"] ${sidebarListRow}[data-cyrene-sidebar-lens]:hover`, {compact: true})}
   }
 }
 `;
@@ -29,12 +22,12 @@ body[data-ds-dark-theme] [class$="_sidebarCol"] [data-row-key^="session:"][aria-
 export function createSidebarArt(headerUrl: string, footerUrl: string, backgrounds: {day: string; night: string}) {
   const backgroundCss = `
 [class$="_frame"] > [class$="_sidebarCol"] {
-  --cyr-sidebar-picture: url(${JSON.stringify(backgrounds.day)});
-  --cyr-sidebar-scrim: color-mix(in srgb, var(--dsw-specific-sidebar-fill) 68%, transparent);
+  --dsh-glass-sidebar-picture: url(${JSON.stringify(backgrounds.day)});
+  --dsh-glass-sidebar-scrim: color-mix(in srgb, var(--dsw-specific-sidebar-fill) 68%, transparent);
   /* Replace the host's macOS vibrancy wash as well as the Web fill. */
   background:
-    linear-gradient(var(--cyr-sidebar-scrim), var(--cyr-sidebar-scrim)),
-    var(--cyr-sidebar-picture) center / cover no-repeat var(--dsw-specific-sidebar-fill) !important;
+    linear-gradient(var(--dsh-glass-sidebar-scrim), var(--dsh-glass-sidebar-scrim)),
+    var(--dsh-glass-sidebar-picture) center / cover no-repeat var(--dsw-specific-sidebar-fill) !important;
 }
 /* SidebarRoot paints an opaque fill in Web and already clears it on macOS. */
 [class$="_sidebarCol"] > [data-slot="sidebar"] > :is([class$="_root"], [class*="_root "]) {
@@ -45,8 +38,8 @@ export function createSidebarArt(headerUrl: string, footerUrl: string, backgroun
   display: none;
 }
 body[data-ds-dark-theme] [class$="_frame"] > [class$="_sidebarCol"] {
-  --cyr-sidebar-picture: url(${JSON.stringify(backgrounds.night)});
-  --cyr-sidebar-scrim: color-mix(in srgb, var(--dsw-specific-sidebar-fill) 66%, transparent);
+  --dsh-glass-sidebar-picture: url(${JSON.stringify(backgrounds.night)});
+  --dsh-glass-sidebar-scrim: color-mix(in srgb, var(--dsw-specific-sidebar-fill) 66%, transparent);
 }
 `;
 
@@ -67,7 +60,7 @@ ${workspaceHeader}::after {
 }
 `;
   return function SidebarArt({wide=true}:{wide?:boolean}){
-    return <><style>{css + backgroundCss + headerCss}</style>{wide && <SidebarRefraction/>}{wide && <div className="cyr-sidebar-art" aria-hidden="true">
+    return <><style>{css + backgroundCss + headerCss}</style>{wide && <div className="cyr-sidebar-art" aria-hidden="true">
       <svg className="cyr-sidebar-footer" viewBox="55 210 1560 490" preserveAspectRatio="xMidYMid meet">
         <image href={footerUrl} width="1808" height="870"/>
       </svg>

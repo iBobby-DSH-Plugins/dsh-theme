@@ -1,68 +1,8 @@
 import React from 'react';
-import {BubbleRefraction} from './bubble-refraction';
-import {glassSurface} from './glass-surface';
-import {sidebarStart, sidebarEntry, sidebarControls, sidebarFooter, updateButton} from './sidebar-glass-selectors';
+const userBubble = '[data-conversation-region="chat"] [data-message-bubble]';
 
-const chat = '[data-conversation-region="chat"]';
-const userBubble = `${chat} [data-message-bubble]`;
-const thinkingHeader = `${chat} [data-variant="think"][data-expanded] > [data-open] > [data-disclosure-header]`;
-const compactionToggle = `${chat} button:has([data-compaction-disclosure])`;
-const openCompaction = `${compactionToggle}[aria-expanded="true"]`;
-const hoveredCompaction = `${compactionToggle}[aria-expanded]:hover`;
-const turnActions = `${chat} [data-turn-tail] [data-clock="end"]`;
-const turnAction = `${turnActions} > button:not(:disabled, [data-unavailable])`;
-const turnUsage = `${turnActions} > [class$="_endInfo"] button[aria-haspopup="dialog"]`;
-const previewBadge = `${chat} [class$="_titleGroup"] > [class$="_previewBadge"]`;
-const heroRow = `${chat} [class$="_heroWorkspaceRow"]`;
-const heroMenu = 'button[aria-haspopup="menu"]:not(:disabled)';
-const heroControl = `${heroRow} :is(${heroMenu}, button:is([data-forge-current-branch], [data-forge-base-branch]), [data-forge-worktree] label:not([data-disabled]))`;
-/** Shipped Chat's user-content factory owns this public bubble marker (DSH 0.2.2-rc.1).
- * Keep native content, image galleries, gestures and action rows intact.
- */
 export function createUserBubbleStyle(rose: string, ribbon: string) {
   const css = `
-${thinkingHeader},
-${compactionToggle} {
-  --cyr-glass-reflection: 7%;
-}
-${glassSurface(`${userBubble},\n${thinkingHeader},\n${openCompaction}`)}
-${glassSurface(`${previewBadge},\n${turnUsage}[aria-expanded="true"]`, {compact: true})}
-${glassSurface(`${heroRow} ${heroMenu}[aria-expanded="true"]`, {compact: true, overrideBackground: true})}
-${glassSurface(updateButton, {compact: true})}
-${glassSurface(`${sidebarStart},\n${sidebarEntry}:has(> button[aria-current="page"], :focus-visible),\n${sidebarControls}:is([aria-current="page"], [aria-expanded="true"])`, {compact: true})}
-${glassSurface(`${sidebarFooter}:is([aria-current="page"], [aria-expanded="true"])`, {compact: true, overrideBackground: true})}
-${updateButton} {
-  --cyr-glass-fill: #4D96AD;
-  --cyr-glass-opacity: 24%;
-  --cyr-glass-light: #C4EBFF;
-  --cyr-bubble-fallback: #D3F1FE;
-  --cyr-bubble-edge: #34667B;
-  color: #2C4E63;
-  position: relative;
-  z-index: 2;
-}
-body[data-ds-dark-theme] ${updateButton} {
-  --cyr-bubble-fallback: #203344;
-  --cyr-bubble-edge: #4D96AD;
-  color: #AEE4FE;
-}
-@media (hover: hover) {
-  ${glassSurface(`${sidebarStart}:hover,\n${sidebarEntry}:hover,\n${sidebarControls}:hover`, {compact: true})}
-  ${glassSurface(`${sidebarFooter}:hover`, {compact: true, overrideBackground: true})}
-  ${updateButton}[aria-disabled="false"]:hover {
-    --cyr-glass-fill: #9DDBFD;
-  }
-  ${glassSurface(`${turnAction}:hover,\n${turnUsage}:hover`, {compact: true})}
-  ${glassSurface(`${heroControl}:hover`, {compact: true, overrideBackground: true})}
-  ${glassSurface(hoveredCompaction)}
-  ${hoveredCompaction} {
-    border-radius: 10px;
-  }
-}
-${thinkingHeader},
-${openCompaction} {
-  border-radius: 10px;
-}
 ${userBubble} {
   position: relative;
   isolation: isolate;
@@ -70,8 +10,8 @@ ${userBubble} {
   padding: 14px 24px 14px 32px;
   border-radius: 22px;
   color: var(--dsw-alias-label-primary);
-  border-width: 1px;
-  border-style: solid;
+  background: var(--dsh-glass-fallback);
+  border: 1px solid var(--dsh-glass-edge);
   margin-block: 16px 18px;
 }
 [data-conversation-region="chat"] [data-message-bubble]::before,
@@ -123,6 +63,6 @@ ${userBubble} {
 }
 `;
   return function UserBubbleStyle() {
-    return <><style data-cyrene-user-bubbles="">{css}</style><BubbleRefraction selector={userBubble}/></>;
+    return <style data-cyrene-user-bubbles="">{css}</style>;
   };
 }

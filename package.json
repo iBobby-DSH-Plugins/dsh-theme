@@ -14,14 +14,12 @@
     "lib",
     "src",
     "assets",
+    "assets.json",
     "locale",
     "icon.svg",
     "cordis.patch.yml",
     "README.md",
-    "THIRD-PARTY-NOTICES.txt",
-    "theme-plan.json",
-    "approval.json",
-    "generated-assets.json"
+    "THIRD-PARTY-NOTICES.txt"
   ],
   "dsh": {
     "bundle": {

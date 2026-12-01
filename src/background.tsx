@@ -8,14 +8,15 @@ async function imageStorage(write=false, blob?:Blob):Promise<Blob|undefined>{
  const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('images',write?'readwrite':'readonly');const store=tx.objectStore('images');const request=write?(blob?store.put(blob,'background'):store.delete('background')):store.get('background');let result:Blob|undefined;request.onsuccess=()=>{result=request.result instanceof Blob?request.result:undefined;};tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}
 }
 export function createBackgroundComponents(defaultUrl:string){
- let initial:Preferences=defaults;try{initial=normalize(JSON.parse(localStorage.getItem(key)??'null'));}catch{/* unavailable or malformed preferences use defaults */}
+ let saved:unknown;try{saved=JSON.parse(localStorage.getItem(key)??'null');}catch{/* unavailable or malformed preferences use defaults */}
+ const initial=normalize(saved);
  let state={...initial,url:defaultUrl,name:'昔涟 · 官方宣传图（去字版）',error:'',busy:false};
  let generation=0;
  const listeners=new Set<()=>void>();
  const emit=()=>listeners.forEach(fn=>fn());
  const subscribe=(fn:()=>void)=>{listeners.add(fn);return()=>{listeners.delete(fn);};};
  const snapshot=()=>state;
- function set(patch:Partial<Preferences>){state={...state,...normalize({...state,...patch})};try{localStorage.setItem(key,JSON.stringify(normalize(state)));}catch{state={...state,error:'无法保存设置，当前修改仅在本页有效。'};}emit();}
+ function set(patch:Partial<Preferences>){state={...state,...normalize({...state,...patch})};try{localStorage.setItem(key,JSON.stringify({...(saved && typeof saved==='object'?saved:{}),...normalize(state)}));}catch{state={...state,error:'无法保存设置，当前修改仅在本页有效。'};}emit();}
  function swap(url:string,name:string){if(state.url.startsWith('blob:'))URL.revokeObjectURL(state.url);state={...state,url,name};emit();}
  function Background(){
   const s=useSyncExternalStore(subscribe,snapshot);
@@ -39,7 +40,8 @@ export function createBackgroundComponents(defaultUrl:string){
    h('div',{className:'cyr-theme-preview'},h('img',{src:s.url,alt:'背景预览',style:{filter:`contrast(${s.contrast}%) brightness(${s.brightness}%) blur(${s.blur}px)`}}),h('span',null,'会话文字预览')),
    h('label',null,'背景图片',h('input',{type:'file',accept:'image/png,image/jpeg,image/webp,image/avif,image/gif',disabled:busy,onChange:(e:React.ChangeEvent<HTMLInputElement>)=>{void choose(e.target.files?.[0]);e.target.value='';}}),h('small',null,s.name)),
    h('button',{type:'button',disabled:busy,onClick:()=>void resetImage()},'恢复内置背景'),slider('对比度','contrast',0,200,'%'),slider('明度','brightness',0,200,'%'),slider('高斯模糊','blur',0,40,' px'),
-   h('button',{type:'button',onClick:()=>set(defaults)},'重置调节'),h('small',null,'图片和设置仅保存在当前浏览器，不会上传。'),s.error?h('p',{role:'alert'},s.error):null);
+   h('button',{type:'button',onClick:()=>set(defaults)},'重置调节'),
+   h('small',null,'图片和设置仅保存在当前浏览器，不会上传。'),s.error?h('p',{role:'alert'},s.error):null);
  }
  return {Background,ThemeSettings};
 }
