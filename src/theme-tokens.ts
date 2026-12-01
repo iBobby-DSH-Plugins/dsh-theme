@@ -6,7 +6,7 @@ const tint = {light: '#FEE2F4', dark: '#542A4E'};
 
 export const themeTokens = {
   '--dsw-alias-bg-base': {
-    light: '#FEF3FA',
+    light: '#FCF8FC',
     dark: 'color-mix(in srgb, #2F293A 82%, black)',
   },
   '--dsw-alias-bg-layer-1': {light: '#F1EBFD', dark: '#2F293A'},
@@ -57,7 +57,7 @@ export const themeTokens = {
   // File type icons use these tokens directly.
   '--dsw-static-deepseek-450': hover,
   '--dsw-static-deepseek-500': accent,
-  '--cyr-composer-bg': {light: '#F1EBFD', dark: '#2F293A'},
+  '--cyr-composer-bg': {light: '#F9F4FB', dark: '#322A40'},
   '--cyr-composer-edge': {
     light: 'color-mix(in srgb, #5D4D91 28%, transparent)',
     dark: 'color-mix(in srgb, #D3C9FD 32%, transparent)',

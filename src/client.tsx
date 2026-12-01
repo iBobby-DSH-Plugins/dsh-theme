@@ -6,6 +6,7 @@ import {createBackgroundComponents} from './background';
 import {createUserBubbleStyle} from './user-bubble';
 import {WorkParticles} from './work-particles';
 import {themeTokens} from './theme-tokens';
+import {settingsCss} from './settings-colors';
 import type { ComponentType } from 'react';
 import type { ThemeContext } from './contracts';
 declare const require: { asset(path: string): string };
@@ -23,21 +24,6 @@ const slots = [
 ];
 const css=".cyr{box-sizing:border-box;max-width:100%;pointer-events:none}.cyr-hero{display:none;pointer-events:none;width:52px;height:32px}.cyr-hero svg{display:block;pointer-events:none}@supports(anchor-name:--cyrene-hero-title){span:has(>[data-slot=\"conversation.hero.brand.mark\"])+span{anchor-name:--cyrene-hero-title}.cyr-hero{display:block;position:absolute;position-anchor:--cyrene-hero-title;left:anchor(right);top:anchor(center);margin-left:8px;transform:translateY(-50%);position-visibility:anchors-visible}}.cyr-wrap-tl{position:absolute;left:0;right:0;top:0;height:0;z-index:1;pointer-events:none}.cyr-wrap-tl img{position:absolute;display:block;left:-22px;top:-18px;width:148px;height:112px;object-fit:contain;filter:brightness(.85);pointer-events:none;user-select:none}.cyr-wrap-br{position:absolute;display:block;right:-14px;bottom:-24px;width:148px;height:112px;object-fit:contain;filter:brightness(.85);z-index:1;pointer-events:none;user-select:none}@media(max-width:600px){.cyr-wrap-tl img{left:-14px;top:-12px;width:96px;height:73px}.cyr-wrap-br{right:-9px;bottom:-16px;width:96px;height:73px}}";
 export const inject=['slots','theme'];
-const settingsCss = `
-body[data-ds-dark-theme] [data-shortcut-modal="settings"] {
-  --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--dsw-alias-bg-layer-2) 86%, var(--dsw-alias-label-secondary));
-  --dsw-specific-sidebar-nav-item-active: color-mix(in srgb, var(--dsw-alias-bg-layer-2) 82%, var(--dsw-alias-label-secondary));
-}
-
-[data-shortcut-modal="settings"] button[role="switch"][aria-checked="false"] {
-  background-color: var(--dsw-alias-bg-base) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-label-tertiary) 80%, var(--dsw-alias-bg-base));
-}
-
-[data-shortcut-modal="settings"] button[role="switch"][aria-checked="false"] > span:only-child {
-  background-color: var(--dsw-alias-label-tertiary) !important;
-}
-`;
 export function apply(ctx:ThemeContext){
 function SettingsColors(){return h('style',null,settingsCss);}
 ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:'cyrene-settings-colors',order:0},SettingsColors));

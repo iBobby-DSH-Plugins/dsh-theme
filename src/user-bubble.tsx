@@ -10,7 +10,7 @@ ${userBubble} {
   padding: 14px 24px 14px 32px;
   border-radius: 22px;
   color: var(--dsw-alias-label-primary);
-  background: var(--dsh-glass-fallback);
+  background: var(--dsw-specific-bubble);
   border: 1px solid var(--dsh-glass-edge);
   margin-block: 16px 18px;
 }
