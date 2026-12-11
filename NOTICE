@@ -28,8 +28,8 @@ dsh-theme — 非官方同人主题
 
 三、代码与第三方声明
 
-- 本仓库的 MIT 许可（LICENSE）只覆盖 src/、lib/、scripts/、locale/、cordis.patch.yml
-  与文档，不含 assets/ 中源自官方素材的图片。
+- LICENSE 为标准 MIT 文本；其许可范围只覆盖 src/、lib/、scripts/、locale/、cordis.patch.yml
+  与文档，不含 assets/ 中源自官方素材的图片（第一部分列出的三张）。
 - 当前源码不包含任何第三方代码。早期版本 THIRD-PARTY-NOTICES.txt 曾声明的
   GANSGX/liquid-glass-css（MIT）改写实现已不在源码中，该文件已移除。
 - DSH 及其原有 UI 属于 DeepSeek Harness 项目，本插件不包含宿主实现。
