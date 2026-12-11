@@ -1,13 +1,9 @@
-Portions of user message bubble glass styling are adapted from:
-GANSGX/liquid-glass-css
-https://github.com/GANSGX/liquid-glass-css
-Source: src/liquid-glass.css (base liquid-glass preset).
-Changes: scope to DSH message bubbles, theme tint, layered reflection backgrounds
-instead of a pseudo-element, restrained saturation/shadows and accessibility fallback.
-
 MIT License
 
-Copyright (c) 2026
+Copyright (c) 2026 iBobby
+
+This license applies to the source code, build scripts, configuration, locale data and documentation of this repository.
+Artwork files under assets/ that contain material derived from Honkai: Star Rail official artwork are excluded from this license; see NOTICE for their ownership and terms.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -6,11 +6,17 @@ DSH 0.2.2-rc.1 的昔涟主题：粉晶、冰蓝、珍珠白与紫夜配色；�
 
 会话文字启用 DSH 原生扫光时，主题会在可见文字上方持续发射局部粒子。扫光结束后，已有粒子自然消散。粒子与思考增量、工具行出现时的效果共用数量上限，并遵循系统的减少动态效果设置。
 
-安装已构建本地目录：`dsh plugin --profile <测试Profile> add file:/absolute/path/to/dsh-theme`。当前 Web 运行时支持客户端 bundle 热更新；本次修订直接在运行中的隔离 Profile 生效，无需重启或新开标签页。移除：`dsh plugin --profile <测试Profile> remove @local/hatch-dsh-theme-cyrene-reverie`。也可通过 Plugins 停用恢复。
+安装：`dsh plugin --profile <测试Profile> add git+https://github.com/iBobby-DSH-Plugins/dsh-theme.git`（本地检出可改用 `file:/absolute/path/to/dsh-theme`）。当前 Web 运行时支持客户端 bundle 热更新；本次修订直接在运行中的隔离 Profile 生效，无需重启或新开标签页。移除：`dsh plugin --profile <测试Profile> remove @local/hatch-dsh-theme-cyrene-reverie`。也可通过 Plugins 停用恢复。
 
 维护：`pnpm install --frozen-lockfile`、`pnpm build:runtime`、`pnpm check`。安装不运行构建脚本。宿主提供 React。src 是编辑源，lib 是构建产物。当前主题素材统一在 `assets.json` 登记，每个用途只保留实际加载的图片。
 
-这是一套用户批准后通过内置 ImageGen 制作的同人主题，不是 HoYoverse 官方主题。昔涟与 Honkai: Star Rail 归各权利人所有；背景采用用户提供并授权用于本主题的官方宣传图，经内置 ImageGen 去除文字与标志；不代表取得原图的开放许可。DSH 及其原有 UI 属于 DeepSeek Harness 项目，本插件不包含宿主实现。仅交付本地包，未发布。
+这是一套用户批准后通过内置 ImageGen 制作、已公开在 GitHub 的非商业同人主题，不是 HoYoverse 官方主题，与米哈游及《崩坏：星穹铁道》项目组无关联，未获官方赞助、认可或批准，不用于任何商业用途。
+
+© 米哈游版权所有
+
+【《崩坏：星穹铁道》素材的权利归米哈游所有，其他内容的相关权利、利益均归各自所有者享有】
+
+`assets/` 中的会话背景与侧栏昼夜背景由官方公开宣传图二次创作而成，权利归米哈游所有，不在本仓库 MIT 许可范围内，详见 [`NOTICE`](NOTICE)；其余装饰素材为内置 ImageGen 生成。本仓库的 MIT 许可（[`LICENSE`](LICENSE)）只覆盖代码、脚本、配置与文档。DSH 及其原有 UI 属于 DeepSeek Harness 项目，本插件不包含宿主实现。
 
 当前修订根据用户要求移除额外主题文字和色板，并铺开丝带；人物与晶花沿用，新丝带经内置ImageGen重新生成。
 

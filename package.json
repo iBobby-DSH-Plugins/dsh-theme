@@ -19,7 +19,8 @@
     "icon.svg",
     "cordis.patch.yml",
     "README.md",
-    "THIRD-PARTY-NOTICES.txt"
+    "LICENSE",
+    "NOTICE"
   ],
   "dsh": {
     "bundle": {
@@ -40,7 +41,7 @@
   "main": "./lib/index.js",
   "packageManager": "pnpm@10.28.2",
   "description": "Cyrene-inspired DSH theme with paired light and dark palettes and transparent artwork.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "dsh": ">=0.2.2-rc.1 <0.2.3"
   },
