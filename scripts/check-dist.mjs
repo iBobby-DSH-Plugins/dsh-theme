@@ -24,6 +24,7 @@ runInNewContext(await fs.readFile('lib/client.js', 'utf8'), {
 assert.equal(registration.id, manifest.name);
 const requested = new Set();
 const client = registration.factory(Object.assign(name => {
+  if (name === '@deepseek-ai/dsh-client-ui-primitives') return {Button: 'button', Switch: 'button'};
   assert.equal(name, 'react');
   return React;
 }, {asset(url) {
