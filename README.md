@@ -1,12 +1,18 @@
 # 昔涟 · 往昔的涟漪
 
-DSH 0.2.2-rc.1 的昔涟主题：粉晶、冰蓝、珍珠白与紫夜配色；会话背景、晶花与输入框转角丝带。支持系统、浅色和深色外观。
+DSH 的昔涟主题：粉晶、冰蓝、珍珠白与紫夜配色；会话背景、晶花与输入框转角丝带。支持系统、浅色和深色外观。
 
 晶花和输入框绕边丝带适配桌面与窄屏。输入框左上和右下分别使用独立生成素材，各显示一次。左上通过conversation.input.overlay锚定；右下通过conversation.input.right位于原生底部工具行，随编辑区高度变化。均148×112、contain等比例显示；窄屏96×73，不做镜像复用或非等比拉伸。保留原生编辑、模型选择与发送控件，装饰pointer-events:none且不占布局高度。右下装饰随原生standardControls在展开活动时隐藏。右侧无主题文字、色板或额外按钮；深浅模式跟随DSH原生外观设置。
 
 会话文字启用 DSH 原生扫光时，主题会在可见文字上方持续发射局部粒子。扫光结束后，已有粒子自然消散。粒子与思考增量、工具行出现时的效果共用数量上限，并遵循系统的减少动态效果设置。
 
-安装：`dsh plugin --profile <测试Profile> add git+https://github.com/iBobby-DSH-Plugins/dsh-theme.git`（本地检出可改用 `file:/absolute/path/to/dsh-theme`）。当前 Web 运行时支持客户端 bundle 热更新；本次修订直接在运行中的隔离 Profile 生效，无需重启或新开标签页。移除：`dsh plugin --profile <测试Profile> remove @local/hatch-dsh-theme-cyrene-reverie`。也可通过 Plugins 停用恢复。
+## 兼容性
+
+已验证：DSH 0.3.0-rc.1（源码与自动化检查）；尚未完成 Desktop 实测。
+
+## 安装
+
+`dsh plugin --profile <测试Profile> add git+https://github.com/iBobby-DSH-Plugins/dsh-theme.git`（本地检出可改用 `file:/absolute/path/to/dsh-theme`）。移除：`dsh plugin --profile <测试Profile> remove @local/hatch-dsh-theme-cyrene-reverie`。也可通过 Plugins 停用恢复。
 
 维护：`pnpm install --frozen-lockfile`、`pnpm build:runtime`、`pnpm check`。安装不运行构建脚本。宿主提供 React。src 是编辑源，lib 是构建产物。当前主题素材统一在 `assets.json` 登记，每个用途只保留实际加载的图片。
 

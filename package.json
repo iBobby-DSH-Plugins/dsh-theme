@@ -43,10 +43,10 @@
   "description": "Cyrene-inspired DSH theme with paired light and dark palettes and transparent artwork.",
   "license": "MIT",
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.2.3"
+    "dsh": "0.3.0-rc.1"
   },
   "peerDependencies": {
-    "react": "^18.3.1"
+    "react": "^19.3.1"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -54,9 +54,10 @@
     }
   },
   "devDependencies": {
+    "react": "19.3.1",
     "esbuild": "0.25.12",
     "typescript": "5.9.3",
-    "@types/react": "18.3.31",
+    "@types/react": "19.3.2",
     "@types/node": "22.20.5"
   },
   "scripts": {
