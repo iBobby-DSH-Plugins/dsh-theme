@@ -26,7 +26,8 @@ const requested = new Set();
 const client = registration.factory(Object.assign(name => {
   if (name === '@deepseek-ai/dsh-client-ui-primitives') return {Button: 'button', Switch: 'button'};
   assert.equal(name, 'react');
-  return React;
+  return {...React, useSyncExternalStore: (_subscribe, snapshot) => snapshot(), useEffect() {},
+    useRef: current => ({current})};
 }, {asset(url) {
   const prefix = `plugins/${manifest.name}/assets/`;
   assert.ok(url.startsWith(prefix));
@@ -51,10 +52,37 @@ client.apply({
   }},
 });
 assert.deepEqual([...requested].sort(), Object.values(assets).sort());
+const guide = slots.get('cyrene-guide-art');
+assert.equal(guide.name, 'shell.overlay');
+const guideCss = guide.component().props.children;
+const portrait = guideCss.match(/\[data-sidebar-right-tab\]:has\(\[data-sidebar-right-guide\]\)::before\s*\{([^}]+)\}/)?.[1];
+assert.ok(guideCss.includes(assets.guidePortrait));
+assert.match(portrait, /background: var\(--dsh-glass-cover-image\)/);
+assert.match(portrait, /center \/ cover no-repeat/);
+assert.match(portrait, /inset: 0;/);
+assert.match(portrait, /pointer-events: none;/);
+assert.match(guideCss, /--dsh-glass-cover-blur: 3px/);
+assert.match(portrait, /filter: blur\(var\(--dsh-glass-cover-blur\)\)/);
+const settings = slots.get('cyrene-theme').component();
+const [, chatControls, guideControls] = settings.props.children;
+const slider = element => element.type().props.children.find(child =>
+  child?.type === 'label' && child.props.children.at(-1).props['aria-label'].includes('模糊')).props.children.at(-1);
+assert.equal(slider(chatControls).props.value, 0);
+slider(guideControls).props.onChange({target: {value: '12'}});
+assert.match(guide.component().props.children, /--dsh-glass-cover-blur: 12px/);
+assert.equal(slider(chatControls).props.value, 0);
+slider(chatControls).props.onChange({target: {value: '8'}});
+assert.equal(slider(guideControls).props.value, 12);
+guideControls.type().props.children.find(child => child?.props?.children === '重置右侧边栏调节').props.onClick();
+assert.equal(slider(guideControls).props.value, 3);
+assert.equal(slider(chatControls).props.value, 8);
 for (const name of ['conversation.input.overlay', 'conversation.input.right', 'conversation.hero.options']) {
   const slot = [...slots.values()].find(row => row.name === name && row !== slots.get('cyrene-work-particles'));
   assert.ok(slot && React.isValidElement(slot.component()), `No React decoration in ${name}`);
 }
 assert.ok(tokens['--dsw-alias-bg-base'].light && tokens['--dsw-alias-bg-base'].dark);
+const menuStyles = slots.get('cyrene-settings-colors').component().props.children;
+assert.match(menuStyles, /\[data-trigger-menu\]\[data-menu-material\]\[data-overflow-below\]::after\s*\{\s*content: none;/,
+  'The theme must suppress the command overflow fade independently of glass');
 release();
 assert.equal(tokens, undefined);

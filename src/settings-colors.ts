@@ -78,6 +78,12 @@ body[data-ds-dark-theme] ${bubble} {
   --dsw-specific-bubble: #3E324D;
 }
 
+/* The stock overflow fade paints a dark strip over the last visible command.
+   Keep the scrollbar as the overflow indicator in both palettes. */
+[data-trigger-menu][data-menu-material][data-overflow-below]::after {
+  content: none;
+}
+
 body ${menu} {
   --dsw-menu-surface-fill: rgb(250 245 252 / 90%);
   --dsw-alias-border-l1: #C5B7CF;

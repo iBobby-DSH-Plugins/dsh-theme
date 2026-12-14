@@ -38,7 +38,8 @@ const SidebarArt=createSidebarArt(
   },
 );
 ctx.slots.inject('sidebar.footer.action',()=>ctx.slots.register({name:'sidebar.footer.action',id:'cyrene-sidebar-art',order:90},SidebarArt));
-const {Background,ThemeSettings}=createBackgroundComponents(resolveAsset('conversationBackground'));
+const {Background,GuideArt,ThemeSettings}=createBackgroundComponents(resolveAsset('conversationBackground'), resolveAsset('guidePortrait'));
+ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:'cyrene-guide-art',order:0},GuideArt));
 ctx.slots.inject('shell.overlay',()=>ctx.slots.register({name:'shell.overlay',id:'cyrene-background',order:0},Background));
 ctx.slots.inject('settings.section',()=>ctx.slots.register({name:'settings.section',id:'cyrene-theme',order:1050,label:'主题'},ThemeSettings));
 ctx.slots.inject('conversation.input.overlay',()=>ctx.slots.register({name:'conversation.input.overlay',id:'cyrene-work-particles',order:85},WorkParticles));

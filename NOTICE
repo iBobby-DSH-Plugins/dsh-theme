@@ -6,14 +6,16 @@ dsh-theme — 非官方同人主题
 © 米哈游版权所有
 【《崩坏：星穹铁道》素材的权利归米哈游所有，其他内容的相关权利、利益均归各自所有者享有】
 
-一、官方素材衍生的图片（不在 MIT 许可范围内，权利归米哈游所有）
+一、官方图片及衍生素材（不在 MIT 许可范围内，权利归米哈游所有）
 
 - assets/conversation-background.v1.png：官方公开宣传图（用户提供，
   来源 https://hsr.hoyoverse.com/zh-cn/news/160682），经内置 ImageGen 去字重排。
 - assets/cyrene-day-1254x3762.png：同一官方宣传图核心，经内置 ImageGen 上下延展。
 - assets/cyrene-night-1254x3762.png：同上，另做夜色调色。
+- assets/cyrene-guide.png：官网昔涟 PC 端透明立绘，原图未修改。
+  来源 https://fastcdn.hoyoverse.com/content-v2/hkrpg/160346/5eee007a0dfed905de285d89e137c2f1_4676439374288781329.png
 
-以上三张图由官方公开素材二次创作而成，仅按《崩坏：星穹铁道》同人衍生作品创作指引用于
+以上图片仅按《崩坏：星穹铁道》同人衍生作品创作指引用于
 非商业同人作品，不构成对官方素材的再授权，米哈游保留相关权利。
 
 二、内置 ImageGen 生成的装饰素材（随本仓库代码按 MIT 许可提供）
@@ -29,7 +31,7 @@ dsh-theme — 非官方同人主题
 三、代码与第三方声明
 
 - LICENSE 为标准 MIT 文本；其许可范围只覆盖 src/、lib/、scripts/、locale/、cordis.patch.yml
-  与文档，不含 assets/ 中源自官方素材的图片（第一部分列出的三张）。
+  与文档，不含第一部分列出的官方图片及衍生素材。
 - 当前源码不包含任何第三方代码。早期版本 THIRD-PARTY-NOTICES.txt 曾声明的
   GANSGX/liquid-glass-css（MIT）改写实现已不在源码中，该文件已移除。
 - DSH 及其原有 UI 属于 DeepSeek Harness 项目，本插件不包含宿主实现。
