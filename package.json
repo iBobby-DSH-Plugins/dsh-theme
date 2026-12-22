@@ -42,7 +42,7 @@
   "main": "./lib/index.js",
   "packageManager": "pnpm@10.28.2",
   "description": "Cyrene-inspired DSH theme with paired light and dark palettes and transparent artwork.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "dsh": "0.3.0-rc.1 || 0.3.0-rc.2"
   },
