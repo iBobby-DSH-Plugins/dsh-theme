@@ -1,76 +1,35 @@
 # 昔涟 · 往昔的涟漪
 
-DSH 的昔涟主题：粉晶、冰蓝、珍珠白与紫夜配色；会话背景、晶花与输入框转角丝带。支持系统、浅色和深色外观。
+简体中文 · [English](https://github.com/iBobby-DSH-Plugins/dsh-theme/blob/main/README.en.md)
 
-右侧「开始」页默认使用昔涟官方透明立绘，随面板大小等比铺满，居中裁切超出部分。打开文件、终端或浏览器后，立绘随「开始」页隐藏。在「设置 → 主题」中可以单独开关右侧边栏背景、选择本地图片、恢复内置立绘和调节模糊（0–40 px，默认 3 px）。右栏和会话背景分别保存图片及调节值。
+为 DSH 换上昔涟主题，支持浅色、深色和跟随系统。
 
-晶花和输入框绕边丝带适配桌面与窄屏。输入框左上和右下分别使用独立生成素材，各显示一次。左上通过conversation.input.overlay锚定；右下通过conversation.input.right位于原生底部工具行，随编辑区高度变化。均148×112、contain等比例显示；窄屏96×73，不做镜像复用或非等比拉伸。保留原生编辑、模型选择与发送控件，装饰pointer-events:none且不占布局高度。右下装饰随原生standardControls在展开活动时隐藏。右侧无主题文字、色板或额外按钮；深浅模式跟随DSH原生外观设置。
+![深色会话、侧栏与输入框丝带](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-theme/main/docs/images/dark.webp)
 
-会话文字启用 DSH 原生扫光时，主题会在可见文字上方持续发射局部粒子。扫光结束后，已有粒子自然消散。粒子与思考增量、工具行出现时的效果共用数量上限，并遵循系统的减少动态效果设置。
+![浅色会话与右侧开始页](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-theme/main/docs/images/light.webp)
 
-## 兼容性
+已验证 DSH 0.3.0-rc.4 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。
 
-已验证：DSH 0.3.0-rc.4（源码与自动化检查）；尚未完成 Desktop 实测。
+## 安装与使用
 
-## 安装
+在 DSH Desktop 的「插件 → 添加插件 → Git 仓库」中粘贴以下地址，安装后完全退出并重新打开 DSH。
 
-`dsh plugin --profile <测试Profile> add git+https://github.com/iBobby-DSH-Plugins/dsh-theme.git`（本地检出可改用 `file:/absolute/path/to/dsh-theme`）。移除：`dsh plugin --profile <测试Profile> remove @local/hatch-dsh-theme-cyrene-reverie`。也可通过 Plugins 停用恢复。
+```text
+https://github.com/iBobby-DSH-Plugins/dsh-theme.git
+```
 
-维护：`pnpm install --frozen-lockfile`、`pnpm build:runtime`、`pnpm check`。安装不运行构建脚本。宿主提供 React。src 是编辑源，lib 是构建产物。当前主题素材统一在 `assets.json` 登记，每个用途只保留实际加载的图片。
+在「设置 → 主题」分别更换会话和右栏背景。停用插件即可恢复原生外观。
 
-这是一套用户批准后通过内置 ImageGen 制作、已公开在 GitHub 的非商业同人主题，不是 HoYoverse 官方主题，与米哈游及《崩坏：星穹铁道》项目组无关联，未获官方赞助、认可或批准，不用于任何商业用途。
+自选背景只保存在当前浏览器和站点。截图仅启用本主题，玻璃折射可另外安装 [液态玻璃](https://github.com/iBobby-DSH-Plugins/dsh-liquid-glass)。
+
+[配色审查](https://github.com/iBobby-DSH-Plugins/dsh-theme/blob/main/docs/palette-review.md) · [主题历史](https://github.com/iBobby-DSH-Plugins/dsh-theme/blob/main/docs/theme-history.md)
+
+## 来源与许可
+
+非官方、非商业同人主题，未经米哈游或 HoYoverse 赞助、认可或批准。
 
 © 米哈游版权所有
 
 【《崩坏：星穹铁道》素材的权利归米哈游所有，其他内容的相关权利、利益均归各自所有者享有】
 
-`assets/` 中的右栏立绘来自官网，会话背景与侧栏昼夜背景由官方公开宣传图二次创作而成。这些图片的权利归米哈游所有，不在本仓库 MITNC-1.0 许可范围内，详见 [`NOTICE`](NOTICE)。其余装饰素材为内置 ImageGen 生成。本仓库的 [MITNC-1.0 许可](LICENSE)只覆盖代码、脚本、配置与文档，范围与排除项见 [`NOTICE`](NOTICE)。DSH 及其原有 UI 属于 DeepSeek Harness 项目，本插件不包含宿主实现。
-
-当前修订根据用户要求移除额外主题文字和色板，并铺开丝带；人物与晶花沿用，新丝带经内置ImageGen重新生成。
-
-
-0.1.4：输入框使用绕边转角丝带，移除独立横向饰带。
-
-0.1.5：左上与右下各用独立素材；输入框变化仅此一处，晶花与人物不变。
-
-0.1.6：晶花通过CSS Anchor Positioning定位到原生“Into the Unknown Preview”标题组右侧；锚点由已核对的公开hero.brand.mark槽位及其标题兄弟结构确定，无DOM读写，不替换原生标题或品牌。需要支持该CSS能力的Chrome；不支持时隐藏晶花。右下素材按用户截图向左8px、向下6px校正，左上不变。
-
-
-0.1.7：新增会话背景与“设置 → 主题”页。背景选择支持本地 PNG/JPEG/WebP/AVIF/GIF（最大20 MB），对比度0–200%、明度0–200%、高斯模糊0–40px；支持关闭背景、恢复内置图片和重置调节。图片存于当前浏览器/站点的 IndexedDB，调节值存于 localStorage，不进入 DSH 附件或上传链路，不跨浏览器同步；不同端口的存储相互独立。深浅模式继续跟随 DSH 原生设置，并使用对应底色遮罩。
-
-图片来源：[《崩坏：星穹铁道》官方网站](https://hsr.hoyoverse.com/zh-cn/news/160682)（用户提供的原图及来源）。本地去字版本由内置 ImageGen 对用户提供图片进行编辑，并非官方发布的无字原图。版权归 HoYoverse 及相关权利人所有；本地交付，不作为自由素材再授权。
-
-
-0.1.8：按用户要求移除右下角常驻悬浮人物及其资源。会话背景、主题设置、晶花与输入框左右转角丝带保留。
-
-0.1.9：输入框增加与转角丝带呼应的粉紫、冰蓝渐变细边和柔光，聚焦时轻微增强。纯 CSS，无新增图片；沿用原生输入框尺寸、圆角和底色，适配深浅模式与窄屏，遵循减少动态效果偏好。
-
-0.1.10：新增两张独立半透明发光侧栏素材。细饰带位于“工作区”标题右侧并避让搜索，搜索展开时隐藏；花与飘带位于底部“更多”右侧，零高度装饰不移动原生入口。通过 `sidebar.footer.action` 挂载，收起侧栏时隐藏，不拦截点击。顶部定位依赖已核对的 DSH 0.2.2-rc.1 WorkspaceBrowser 结构与 Chrome CSS Anchor Positioning；不支持时隐藏顶部装饰。SVG 仅裁去透明边距，素材保持原始比例。
-
-0.1.11：工作区标题装饰按用户提供参考替换为淡紫双线、四角星芒与右上双叶的高清透明素材（1920×819），保持参考配色与走向，等比例显示。底部装饰保留在“更多”悬停底色上方且可穿透点击。
-
-0.1.12：输入框左上、右下两张独立绕边丝带改为低高光、柔和半透明材质，保留粉紫冰蓝配色及原有绕边位置、比例，减少亮白反光，与侧栏装饰协调。
-
-0.1.13：两张输入框丝带采用灰玫瑰、雾蓝紫与葡萄紫阴影，恢复曲面、交叠和细绢纹理，以局部有色高光保留质感，避免亮白反光和整体扁平化。位置与等比例显示方式沿用。
-
-0.1.14：输入框采用柔雾花绸配色。两张独立透明丝带经内置 ImageGen 编辑，保留转角位置与走向，雾粉 #C9A7B8、灰薰衣草紫 #ADA2BE、窄幅珍珠高光 #DDD0D7 与暗紫 #756781；轻薄哑光缎面，减弱冷暖反差。深色输入框底色 #29252D，浅色 #F5EEF3；低亮灰紫细边，未聚焦仅微弱漫反射，聚焦出现淡粉紫光。发送按钮灰紫 #756781，原生禁用及悬停状态保留。
-
-0.1.15：输入框两张丝带改为二次元卡通风格。内置 ImageGen 分别重绘为干净色块、低对比轮廓与少量赛璐璐交叠阴影，去除写实织纹、笔触与金属反光。沿用柔雾粉紫配色、原有转角位置及输入框弱光样式。
-
-0.1.16：以现有侧栏双叶星芒及莲花飘带作为直接风格参考，分别重绘两角丝带。统一为半透明淡紫填色、细柔光轮廓和透光叶片，保留微弱雾粉差异，去除硬描边与不透明卡通色块。丝带显示不透明度 0.72，与侧栏底部一致；保留输入框底色、弱光、按钮及原有位置。
-
-0.1.17：新增深色用户消息玻璃气泡。CSS 实现半透明粉紫渐变、12px 背景模糊、细边、内反光和弱光晕，文字不随背景变透明。内置 ImageGen 分别生成玫瑰（1254×1254）与交织飘带晶体（2172×724）两张真透明 PNG，直接参考既有侧栏两张素材的风格。玫瑰固定左上，64×64；窄屏48×48。飘带固定右下190×65区域、等比例显示；气泡内部宽度超过220px才出现，不随消息拉伸。通过 `shell.overlay` 的 React 样式节点作用于已核对的原生 `data-message-bubble`，保留宿主文字、附件、复制和选择行为，装饰不接收点击。声明为既有主题的美术演绎，非官方素材。按用户新要求，后续设计及验收只关注深色模式。
-
-本次验证：类型检查和构建产物一致性通过；真实短消息及独立无头浏览器内长文本布局夹具通过，含深色、390px窄屏、220px宽度门槛、素材请求成功、指针穿透和无页面错误。长文本夹具仅临时改动测试浏览器展示，未发送消息或更改会话数据；未新开可见标签页、未重启DSH。
-
-0.1.18：修复中等长度消息缺少右下丝带。原门槛220px高于190px素材实际需求，用户19个x的原消息宽194.64px时被错误隐藏；素材向右越出12px，实际只需气泡内宽178px，门槛据此修正，也适用于窄屏较小的内边距。原生消息复现及短/中/长宽度边界回归见 `scripts/check-bubble-width.cjs`，仅关注深色模式，不新增素材、不重启DSH。
-
-主题提供会话气泡的玫瑰、飘带和配色。Liquid Glass 渲染在独立的 `@local/dsh-liquid-glass` 插件中，可与本主题同时启用，也可单独使用。
-
-### 配色审查
-
-运行 `node scripts/review-palette.mjs --inventory-only` 在 `output/palette-inventory` 生成颜色对照表和原版源码引用清单。默认使用相邻的 `reference/deepseek-harness` 源码及与测试 App 一致的原版提交。可以用 `--upstream`、`--ref`、`--out` 指定源码、提交和输出目录。
-
-完整截图审查运行 `node scripts/review-palette.mjs`。macOS 下默认复用仓库的 **DSH Liquid Glass - Smooth Switch.app** 测试包，也可以用 `--pilot` 指定同版本的隔离测试包。Playwright 可从项目依赖解析，或通过 `PLAYWRIGHT_MODULE` 指向本机的 `playwright-core` 安装目录。脚本复制到临时目录，以独立 Profile 和本地测试模型启动，保留原有应用和会话。两张图使用同一界面和数据，主题图只叠加当前分支的颜色变量和设置配色 CSS。壁纸、装饰、Liquid Glass 及第三方插件不纳入这一轮。
-
-打开 `output/palette-review/index.html` 看并排截图和色块表。`palette.csv` 可排序，`review.json` 给出源码位置、颜色及同场景 PNG 文件名。要审查某项差异，可以把 JSON 中同一场景、同一模式的两张图一起交给视觉模型，要求指出具体控件、颜色层级和交互状态的差异，再用 CSS 变量和源码定位复核。源码引用数包含静态可找到的转接，截图覆盖以脚本中的代表场景为准。
+立绘及背景取自或改编自[官方素材](https://hsr.hoyoverse.com/zh-cn/news/160682)，装饰使用 ImageGen 生成。[MITNC-1.0](LICENSE) 仅覆盖代码、脚本、配置与文档。素材来源与排除项见 [NOTICE](https://github.com/iBobby-DSH-Plugins/dsh-theme/blob/main/NOTICE)。
