@@ -1,6 +1,6 @@
 {
   "name": "@local/hatch-dsh-theme-cyrene-reverie",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "exports": {
@@ -44,7 +44,7 @@
   "description": "Cyrene-inspired DSH theme with paired light and dark palettes and transparent artwork.",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
-    "dsh": "0.3.0-rc.1 || 0.3.0-rc.2"
+    "dsh": "0.3.0-rc.1 || 0.3.0-rc.2 || 0.3.0-rc.4"
   },
   "peerDependencies": {
     "react": "^19.3.1"
@@ -55,7 +55,7 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.4",
     "react": "19.3.1",
     "esbuild": "0.25.12",
     "typescript": "5.9.3",
