@@ -56,7 +56,7 @@ const fs = require('node:fs');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.screenshot({path: 'screenshots/bubble-width-fixed-mobile-dark.png'});
     assert.deepEqual(errors, []);
-    const report = {version: '0.1.18', mode: 'dark', original, errors, passed: true};
+    const report = {version: require('../package.json').version, mode: 'dark', original, errors, passed: true};
     fs.writeFileSync('screenshots/bubble-width-check.json', JSON.stringify(report, null, 2) + '\n');
     console.log(report);
   } finally {
