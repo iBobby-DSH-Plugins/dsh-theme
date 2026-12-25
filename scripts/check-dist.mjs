@@ -79,6 +79,17 @@ assert.equal(slider(chatControls).props.value, 8);
 for (const name of ['conversation.input.overlay', 'conversation.input.right', 'conversation.hero.options']) {
   const slot = [...slots.values()].find(row => row.name === name && row !== slots.get('cyrene-work-particles'));
   assert.ok(slot && React.isValidElement(slot.component()), `No React decoration in ${name}`);
+  if (name === 'conversation.input.overlay') {
+    const css = slot.component().props.children.find(child => child.type === 'style').props.children;
+    const seat = '[data-composer-seat]:has([data-composer-card])';
+    const mask = css.split(`${seat}::before {`)[1]?.split('}')[0];
+    assert.ok(css.split(`${seat} {`)[1]?.split('}')[0].includes('background-size: 0 0;'));
+    assert.ok(mask?.includes('background-image: inherit;') && mask.includes('pointer-events: none;'));
+    assert.ok(mask.includes('min(var(--dsh-composer-card-max-width), 100% - 2 * var(--cyr-mask-inset))'));
+    assert.ok(mask.includes('width: calc(var(--cyr-card-width) + 2 * var(--cyr-fade));'));
+    assert.ok(mask.includes('transparent, black var(--cyr-fade), black calc(100% - var(--cyr-fade)), transparent'));
+    assert.ok(css.includes('--cyr-mask-inset: calc(2 * var(--dsh-composer-side-clearance))'));
+  }
 }
 assert.ok(tokens['--dsw-alias-bg-base'].light && tokens['--dsw-alias-bg-base'].dark);
 const menuStyles = slots.get('cyrene-settings-colors').component().props.children;
