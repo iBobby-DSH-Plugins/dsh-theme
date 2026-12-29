@@ -18,7 +18,7 @@ In DSH Desktop, open Plugins → Add plugin → Git repository and paste this UR
 https://github.com/iBobby-DSH-Plugins/dsh-theme.git
 ```
 
-Change the conversation and right sidebar backgrounds separately in Plugins → My plugins → Cyrene · Reverie → Settings. Both backgrounds default to 3 px of blur, adjustable independently from 0 to 10 px. Disable the plugin to restore the default appearance.
+Change the conversation and right sidebar backgrounds separately in Plugins → My plugins → Cyrene · Reverie → Settings. Both backgrounds default to 3 px of blur, adjustable independently from 0 to 10 px. Disable the plugin to restore the default appearance. If a preference fails to save, its warning clears after a successful retry.
 
 Custom backgrounds stay in this browser and site. These previews show the theme alone. For refraction, add [Liquid Glass](https://github.com/iBobby-DSH-Plugins/dsh-liquid-glass).
 

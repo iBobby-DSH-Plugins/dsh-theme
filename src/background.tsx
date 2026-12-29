@@ -32,7 +32,7 @@ function createWallpaper(id: ImageKey, defaultUrl: string, defaultName: string) 
   const storageKey = guide ? 'cyrene-guide-v1' : key;
   let saved: unknown;
   try { saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null'); } catch { /* use defaults */ }
-  let state = {...normalize(saved), url: defaultUrl, name: defaultName, error: '', busy: false};
+  let state = {...normalize(saved), url: defaultUrl, name: defaultName, preferenceError: '', error: '', busy: false};
   let generation = 0;
   const listeners = new Set<() => void>();
   const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
@@ -47,8 +47,8 @@ function createWallpaper(id: ImageKey, defaultUrl: string, defaultName: string) 
       const settings = guide ? {enabled: values.enabled, blur: values.blur}
         : {...(saved && typeof saved === 'object' ? saved : {}), ...values};
       localStorage.setItem(storageKey, JSON.stringify(settings));
-      update(values);
-    } catch { update({...values, error: '无法保存设置，当前修改仅在本页有效。'}); }
+      update({...values, preferenceError: ''});
+    } catch { update({...values, preferenceError: '无法保存设置，当前修改仅在本页有效。'}); }
   }
   function swap(blob?: Blob) {
     const previous = state.url;
@@ -120,6 +120,7 @@ function createWallpaper(id: ImageKey, defaultUrl: string, defaultName: string) 
       {!guide && slider('明度', 'brightness', 200, '%')}
       {slider(guide ? '右侧边栏模糊' : '高斯模糊', 'blur', MAX_BLUR, ' px')}
       <Button variant="outline" onClick={() => set(defaults)}>{guide ? '重置右侧边栏调节' : '重置调节'}</Button>
+      {s.preferenceError && <p role="alert">{s.preferenceError}</p>}
       {s.error && <p role="alert">{s.error}</p>}
     </section>;
   }

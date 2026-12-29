@@ -18,7 +18,9 @@ const React = (await import('react')).default;
 const manifest = JSON.parse(await fs.readFile('package.json', 'utf8'));
 assert.match(React.version, /^19\./);
 let registration;
+let denied = true;
 runInNewContext(await fs.readFile('lib/client.js', 'utf8'), {
+  localStorage: {getItem: () => null, setItem() { if (denied) throw Error('blocked'); }},
   window: {__ModuleLoader__: {load(entry) { registration = entry; }}},
 });
 assert.equal(registration.id, manifest.name);
@@ -77,6 +79,11 @@ for (const controls of [chatControls, guideControls]) {
 slider(guideControls).props.onChange({target: {value: '12'}});
 assert.match(guide.component().props.children, /--dsh-glass-cover-blur: 10px/);
 assert.equal(slider(chatControls).props.value, 3);
+const alert = () => guideControls.type().props.children.find(child => child?.props?.role === 'alert');
+assert.ok(alert());
+denied = false;
+slider(guideControls).props.onChange({target: {value: '10'}});
+assert.equal(alert(), undefined);
 slider(chatControls).props.onChange({target: {value: '8'}});
 assert.equal(slider(guideControls).props.value, 10);
 guideControls.type().props.children.find(child => child?.props?.children === '重置右侧边栏调节').props.onClick();
