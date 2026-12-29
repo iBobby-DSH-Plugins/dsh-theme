@@ -1,6 +1,6 @@
 import {Button, Switch} from '@deepseek-ai/dsh-client-ui-primitives';
 import React, {useEffect, useSyncExternalStore} from 'react';
-import {defaults, normalize, type Preferences} from './preferences';
+import {defaults, MAX_BLUR, normalize, type Preferences} from './preferences';
 import {guideCss} from './guide';
 
 const key = 'cyrene-background-v1';
@@ -30,10 +30,9 @@ async function imageStorage(id: ImageKey, write?: File | null): Promise<Blob | u
 function createWallpaper(id: ImageKey, defaultUrl: string, defaultName: string) {
   const guide = id === 'guide';
   const storageKey = guide ? 'cyrene-guide-v1' : key;
-  const initial = guide ? {...defaults, blur: 3} : defaults;
   let saved: unknown;
   try { saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null'); } catch { /* use defaults */ }
-  let state = {...normalize(saved, initial), url: defaultUrl, name: defaultName, error: '', busy: false};
+  let state = {...normalize(saved), url: defaultUrl, name: defaultName, error: '', busy: false};
   let generation = 0;
   const listeners = new Set<() => void>();
   const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
@@ -43,7 +42,7 @@ function createWallpaper(id: ImageKey, defaultUrl: string, defaultName: string) 
     listeners.forEach(fn => fn());
   }
   function set(patch: Partial<Preferences>) {
-    const values = normalize({...state, ...patch}, initial);
+    const values = normalize({...state, ...patch});
     try {
       const settings = guide ? {enabled: values.enabled, blur: values.blur}
         : {...(saved && typeof saved === 'object' ? saved : {}), ...values};
@@ -119,8 +118,8 @@ function createWallpaper(id: ImageKey, defaultUrl: string, defaultName: string) 
       </div>
       {!guide && slider('对比度', 'contrast', 200, '%')}
       {!guide && slider('明度', 'brightness', 200, '%')}
-      {slider(guide ? '右侧边栏模糊' : '高斯模糊', 'blur', 40, ' px')}
-      <Button variant="outline" onClick={() => set(initial)}>{guide ? '重置右侧边栏调节' : '重置调节'}</Button>
+      {slider(guide ? '右侧边栏模糊' : '高斯模糊', 'blur', MAX_BLUR, ' px')}
+      <Button variant="outline" onClick={() => set(defaults)}>{guide ? '重置右侧边栏调节' : '重置调节'}</Button>
       {s.error && <p role="alert">{s.error}</p>}
     </section>;
   }
@@ -142,18 +141,17 @@ export function createBackgroundComponents(defaultUrl: string, portrait: string)
 [data-conversation-region="chat"]{isolation:isolate;overflow:clip}
 [data-conversation-region="chat"]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url(${JSON.stringify(s.url)});background-size:cover;background-position:center;filter:${chatFilter(s)};display:${s.enabled?'block':'none'}}
 [data-conversation-region="chat"]::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--dsw-alias-bg-base) 78%,transparent);display:${s.enabled?'block':'none'}}
-.cyr-theme{color:var(--dsw-alias-label-primary);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:720px;font-size:14px}
-.cyr-theme h2{font-size:16px;font-weight:500;line-height:24px;margin:0}
-.cyr-theme label{display:grid;gap:8px;font-size:14px}
+.cyr-theme{color:var(--dsw-alias-label-primary);display:grid;grid-template-columns:minmax(0,1fr);gap:32px;font-size:13px;line-height:1.5}
+.cyr-theme label{display:grid;gap:8px;font-size:13px}
 .cyr-theme input[type=range]{width:100%;margin:0;accent-color:var(--dsw-alias-brand-primary)}
-.cyr-theme small{overflow-wrap:anywhere;color:var(--dsw-alias-label-secondary)}
+.cyr-theme small{overflow-wrap:anywhere;font-size:12px;color:var(--dsw-alias-label-secondary)}
 .cyr-theme-preview{height:160px;overflow:hidden;border-radius:12px;background:var(--dsw-alias-bg-base);position:relative}
 .cyr-theme-preview img{width:100%;height:100%;object-fit:cover}
 .cyr-theme-preview span{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--dsw-alias-bg-base) 78%,transparent);font-size:16px}
 .cyr-wallpaper{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.cyr-wallpaper + .cyr-wallpaper{border-top:1px solid var(--dsw-alias-border-l1);padding-top:24px}
+.cyr-wallpaper + .cyr-wallpaper{border-top:0.5px solid var(--dsw-alias-border-l3);padding-top:32px}
 .cyr-toggle,.cyr-picker{display:flex;align-items:center;gap:12px}
-.cyr-toggle{justify-content:space-between}
+.cyr-toggle{justify-content:space-between;font-weight:600}
 .cyr-picker{flex-wrap:wrap}
 .cyr-wallpaper[data-wallpaper="guide"] img{opacity:.60;object-position:center 28%}
 body[data-ds-dark-theme] .cyr-wallpaper[data-wallpaper="guide"] img{opacity:.42}
@@ -161,7 +159,7 @@ body[data-ds-dark-theme] .cyr-wallpaper[data-wallpaper="guide"] img{opacity:.42}
     return <style>{css}</style>;
   }
   function ThemeSettings() {
-    return <section className="cyr-theme"><h2>主题</h2><chat.Controls/><guide.Controls/></section>;
+    return <section className="cyr-theme" aria-label="背景设置"><chat.Controls/><guide.Controls/></section>;
   }
   return {Background, GuideArt, ThemeSettings};
 }

@@ -40,7 +40,8 @@ let tokens;
 client.apply({
   slots: {
     inject(_name, mount) { mount(); },
-    register({name, id}, component) {
+    register({name, key, id = key}, component) {
+      assert.notEqual(name, 'settings.section');
       assert.ok(!slots.has(id));
       slots.set(id, {name, component});
     },
@@ -63,19 +64,28 @@ assert.match(portrait, /inset: 0;/);
 assert.match(portrait, /pointer-events: none;/);
 assert.match(guideCss, /--dsh-glass-cover-blur: 3px/);
 assert.match(portrait, /filter: blur\(var\(--dsh-glass-cover-blur\)\)/);
-const settings = slots.get('cyrene-theme').component();
-const [, chatControls, guideControls] = settings.props.children;
+assert.equal(slots.get(manifest.name).name, 'plugins.bundle.config');
+const settings = slots.get(manifest.name).component();
+assert.equal(settings.props.children.length, 2);
+const [chatControls, guideControls] = settings.props.children;
 const slider = element => element.type().props.children.find(child =>
   child?.type === 'label' && child.props.children.at(-1).props['aria-label'].includes('模糊')).props.children.at(-1);
-assert.equal(slider(chatControls).props.value, 0);
+for (const controls of [chatControls, guideControls]) {
+  const {min, max, value} = slider(controls).props;
+  assert.deepEqual([min, max, value], [0, 10, 3]);
+}
 slider(guideControls).props.onChange({target: {value: '12'}});
-assert.match(guide.component().props.children, /--dsh-glass-cover-blur: 12px/);
-assert.equal(slider(chatControls).props.value, 0);
+assert.match(guide.component().props.children, /--dsh-glass-cover-blur: 10px/);
+assert.equal(slider(chatControls).props.value, 3);
 slider(chatControls).props.onChange({target: {value: '8'}});
-assert.equal(slider(guideControls).props.value, 12);
+assert.equal(slider(guideControls).props.value, 10);
 guideControls.type().props.children.find(child => child?.props?.children === '重置右侧边栏调节').props.onClick();
 assert.equal(slider(guideControls).props.value, 3);
 assert.equal(slider(chatControls).props.value, 8);
+slider(chatControls).props.onChange({target: {value: '0'}});
+assert.equal(slider(chatControls).props.value, 0);
+chatControls.type().props.children.find(child => child?.props?.children === '重置调节').props.onClick();
+assert.equal(slider(chatControls).props.value, 3);
 for (const name of ['conversation.input.overlay', 'conversation.input.right', 'conversation.hero.options']) {
   const slot = [...slots.values()].find(row => row.name === name && row !== slots.get('cyrene-work-particles'));
   assert.ok(slot && React.isValidElement(slot.component()), `No React decoration in ${name}`);
