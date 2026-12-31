@@ -8,7 +8,7 @@
 
 ![浅色会话与右侧开始页](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-theme/main/docs/images/light.webp)
 
-已验证 DSH 0.4.0-rc.1 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。
+已验证 DSH 0.4.0-rc.2 的源码、自动化检查及隔离 Web 加载，尚未完成 Desktop 实测。
 
 ## 安装与使用
 

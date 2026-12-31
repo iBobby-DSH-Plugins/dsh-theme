@@ -8,7 +8,7 @@ Give DSH a Cyrene theme in light, dark or system mode.
 
 ![Light conversation and start panel](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-theme/main/docs/images/light.webp)
 
-DSH 0.4.0-rc.1 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending.
+Verified with DSH 0.4.0-rc.2 through source review, automated checks and isolated Web loading. Desktop testing is pending.
 
 ## Install and use
 
